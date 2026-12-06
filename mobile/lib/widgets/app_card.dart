@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+
+import 'package:mobile/theme/app_theme.dart';
 
 /// الكارد الكبير: إطار ذهبي + شريط عنوان اختياري.
 /// الألوان والخط من app_theme.dart، هون بس الشكل.
@@ -43,7 +44,7 @@ class AppCard extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(AppDimens.radiusCard),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.gold, width: 2),
                 boxShadow: [
                   BoxShadow(
