@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+
+import 'package:mobile/theme/app_theme.dart';
 
 /// الزر الرئيسي (Enter Library / Request Borrow)
 /// الألوان والخط كلهم من app_theme.dart، هون بس الشكل.
@@ -48,7 +49,11 @@ class PrimaryButton extends StatelessWidget {
           color: Colors.transparent,
           child: Ink(
             decoration: BoxDecoration(
-              gradient: AppGradients.borrowButton,
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.btnTop, AppColors.btnBottom],
+              ),
               borderRadius: innerRadius,
               border: Border.all(color: AppColors.goldLight, width: 1.6),
             ),
