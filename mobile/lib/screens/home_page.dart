@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/theme/app_theme.dart';
@@ -77,48 +78,147 @@ class _HomePageState extends State<HomePage> {
               Row(
                 children: [
                   Expanded(
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Image.asset('lib/assets/images/window.png'),
-                        Image.asset(
-                          'lib/assets/images/Adventure.png',
-                          width: 75,
-                        ),
-                      ],
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Image.asset('lib/assets/images/window.png'),
+                            Transform.translate(
+                              offset: Offset(
+                                0,
+                                constraints.maxWidth * -0.045,
+                              ),
+                              child: Image.asset(
+                                'lib/assets/images/Adventure.png',
+                                width: constraints.maxWidth * 0.625,
+                              ),
+                            ),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: constraints.maxWidth * 0.12,
+                              child: Text(
+                                'Adventure',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: AppColors.gold,
+                                  fontSize: constraints.maxWidth * 0.125,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                   Expanded(
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Image.asset('lib/assets/images/window.png'),
-                        Image.asset('lib/assets/images/Fantasy.png', width: 75),
-                      ],
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Image.asset('lib/assets/images/window.png'),
+                            Transform.translate(
+                              offset: Offset(0, constraints.maxWidth * -0.045),
+                              child: Image.asset(
+                                'lib/assets/images/Fantasy.png',
+                                width: constraints.maxWidth * 0.625,
+                              ),
+                            ),
+
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: constraints.maxWidth * 0.12,
+                              child: Text(
+                                'Fantasy',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: AppColors.gold,
+                                  fontSize: constraints.maxWidth * 0.125,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                   Expanded(
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Image.asset('lib/assets/images/window.png'),
-                        Image.asset(
-                          'lib/assets/images/Classic_Fiction.png',
-                          width: 75,
-                        ),
-                      ],
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Image.asset('lib/assets/images/window.png'),
+                            Transform.translate(
+                              offset: Offset(
+                                0,
+                                constraints.maxWidth * -0.045,
+                              ),
+                              child: Image.asset(
+                                'lib/assets/images/Classic_Fiction.png',
+                                width: constraints.maxWidth * 0.625,
+                              ),
+                            ),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: constraints.maxWidth * 0.12,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  'Classic',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppColors.gold,
+                                    fontSize: constraints.maxWidth * 0.125,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                   Expanded(
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Image.asset('lib/assets/images/window.png'),
-                        Image.asset(
-                          'lib/assets/images/Drama_Family.png',
-                          width: 75,
-                        ),
-                      ],
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Image.asset('lib/assets/images/window.png'),
+                            Transform.translate(
+                              offset: Offset(
+                                0,
+                                constraints.maxWidth * -0.045,
+                              ),
+                              child: Image.asset(
+                                'lib/assets/images/Drama_Family.png',
+                                width: constraints.maxWidth * 0.625,
+                              ),
+                            ),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: constraints.maxWidth * 0.12,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  'Drama',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppColors.gold,
+                                    fontSize: constraints.maxWidth * 0.125,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                 ],
