@@ -1,9 +1,13 @@
 class ApiConfig {
   static const String baseUrl = 'mobile/lib/assets/catalog/';
   static const String imageBaseUrl = 'mobile/lib/assets/catalog/covers/';
-  static const String books = 'books.json';
+  static const String books = 'lib/assets/catalog/books.json';
   static const String featuredBooks = '';
-  static const String categories = 'categories.json';
+  static const String categories = 'lib/assets/catalog/categories.json';
   static const String searchBooks = '';
+  static const String users = 'lib/assets/mock/user.json';
+  static const String loginCredentials = 'lib/assets/mock/delet_password.json';
+  static const String authResponse = 'lib/assets/mock/auth_response.json';
+  static const String errors = 'lib/assets/mock/errors.json';
   static const bool isApiEnabled = false;
 }
