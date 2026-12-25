@@ -6,6 +6,7 @@ import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/widgets/primary_button.dart';
 import 'package:mobile/screens/home_page.dart';
 import 'package:mobile/screens/login_page.dart';
+import 'package:mobile/services/local_json.dart';
 
 void main() {
   runApp(const MyApp());
