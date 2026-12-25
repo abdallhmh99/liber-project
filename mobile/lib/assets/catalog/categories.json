@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name_en": "Fantasy",
+    "name_ar": "الفانتازيا"
+  },
+  {
+    "id": 2,
+    "name_en": "Classic Fiction",
+    "name_ar": "الأدب الكلاسيكي"
+  },
+  {
+    "id": 3,
+    "name_en": "Adventure",
+    "name_ar": "المغامرة"
+  },
+  {
+    "id": 4,
+    "name_en": "Drama & Family",
+    "name_ar": "الدراما والعائلة"
+  }
+]

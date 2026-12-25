@@ -1,0 +1,16 @@
+{
+  "borrower_home_address": "المكتبة التجريبية، نقطة الاستلام 1",
+  "payment_info": "دفع عند التسليم",
+  "items": [
+    {
+      "book_id": 1,
+      "quantity": 1,
+      "return_date": "2026-12-31"
+    },
+    {
+      "book_id": 6,
+      "quantity": 2,
+      "return_date": "2027-01-07"
+    }
+  ]
+}

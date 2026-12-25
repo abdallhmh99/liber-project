@@ -1,0 +1,82 @@
+{
+  "order": {
+    "id": 104,
+    "user_id": 101,
+    "borrower_home_address": "المكتبة التجريبية، نقطة الاستلام 1",
+    "payment_info": "دفع عند التسليم",
+    "status": "preparing",
+    "payment_status": "unpaid",
+    "created_at": "2026-12-24T08:00:00Z",
+    "updated_at": "2026-12-24T08:00:00Z",
+    "items": [
+      {
+        "id": 1041,
+        "borrow_order_id": 104,
+        "book_id": 1,
+        "quantity": 1,
+        "return_date": "2026-12-31",
+        "book": {
+          "id": 1,
+          "title": "مغامرات أليس في بلاد العجائب",
+          "author": "لويس كارول",
+          "description": "تتبع أليس أرنباً أبيض غامضاً، لتجد نفسها في عالم خيالي غريب مليء بالمخلوقات غير المألوفة والشخصيات العجيبة والمغامرات الاستثنائية. وخلال رحلتها، تواجه مواقف غير متوقعة تتحدى خيالها وطريقتها في فهم العالم من حولها.",
+          "cover_url": "covers/alice-ar-640.webp",
+          "thumbnail_url": "covers/alice-ar-256.webp",
+          "category": {
+            "id": 1,
+            "name_ar": "الفانتازيا",
+            "name_en": "Fantasy"
+          },
+          "original_publication_year": "1865",
+          "quantity": 4,
+          "price": "15.00",
+          "borrow_count": 0,
+          "is_favorite": false,
+          "translations": {
+            "en": {
+              "title": "Alice’s Adventures in Wonderland",
+              "author": "Lewis Carroll",
+              "description": "Alice follows a mysterious white rabbit and discovers a strange fantasy world filled with unusual creatures, curious characters, and extraordinary adventures. Throughout her journey, she encounters unexpected situations that challenge her imagination and understanding of the world.",
+              "cover_url": "covers/alice-en-640.webp",
+              "thumbnail_url": "covers/alice-en-256.webp"
+            }
+          }
+        }
+      },
+      {
+        "id": 1042,
+        "borrow_order_id": 104,
+        "book_id": 6,
+        "quantity": 2,
+        "return_date": "2027-01-07",
+        "book": {
+          "id": 6,
+          "title": "الحديقة السرّية",
+          "author": "فرانسيس هودجسون بورنيت",
+          "description": "ماري لينوكس فتاة صغيرة تشعر بالوحدة، تنتقل للعيش في منزل عمها الكبير في إنجلترا بعد وفاة والديها. وهناك تكتشف حديقة مخفية ومهملة منذ سنوات. وبمساعدة أصدقاء جدد، تبدأ ماري بإعادة إحياء الحديقة، وتكتشف أسراراً تؤدي تدريجياً إلى تغيير حياتها وحياة الأشخاص المحيطين بها.",
+          "cover_url": "covers/secret-garden-ar-640.webp",
+          "thumbnail_url": "covers/secret-garden-ar-256.webp",
+          "category": {
+            "id": 3,
+            "name_ar": "المغامرة",
+            "name_en": "Adventure"
+          },
+          "original_publication_year": "1911",
+          "quantity": 4,
+          "price": "15.00",
+          "borrow_count": 0,
+          "is_favorite": false,
+          "translations": {
+            "en": {
+              "title": "The Secret Garden",
+              "author": "Frances Hodgson Burnett",
+              "description": "Mary Lennox is a lonely young girl who moves to her uncle's large estate in England after losing her parents. There, she discovers a hidden, neglected garden. With the help of new friends, Mary begins restoring the garden and uncovers secrets that gradually transform her life and the lives of those around her.",
+              "cover_url": "covers/secret-garden-en-640.webp",
+              "thumbnail_url": "covers/secret-garden-en-256.webp"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
