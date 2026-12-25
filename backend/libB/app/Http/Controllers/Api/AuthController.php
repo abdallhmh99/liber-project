@@ -14,11 +14,11 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name'                 => ['required', 'string', 'max:255'],
-            'phone'                => ['required', 'string', 'max:20', 'unique:users,phone'],
+            'phone'                => ['required', 'string', 'max:10', 'unique:users,phone'],
             'password'             => ['required', 'string', 'min:6'],
             'role'                 => ['sometimes', 'in:borrower,admin'],
             'borrower_home_address'=> ['nullable', 'string', 'max:255'],
-            'payment_info'         => ['nullable', 'string', 'max:255'],
+            // 'payment_info'         => ['nullable', 'string', 'max:255'],
             'locale'                 => ['sometimes', 'in:en,ar'],
         ]);
 
@@ -28,7 +28,7 @@ class AuthController extends Controller
             'password'              => $validated['password'],
             'role'                  => $validated['role'] ?? 'borrower',
             'borrower_home_address' => $validated['borrower_home_address'] ?? null,
-            'payment_info'          => $validated['payment_info'] ?? null,
+            // 'payment_info'          => $validated['payment_info'] ?? null,
             'locale'                  => $validated['locale'] ?? 'en',
         ]);
 
