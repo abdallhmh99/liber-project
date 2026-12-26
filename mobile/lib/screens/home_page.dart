@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:mobile/theme/app_theme.dart';
-import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/theme/title_design.dart';
-import 'package:http/http.dart' as http;
 import 'package:mobile/widgets/vintage_search_bar.dart';
 
 import 'package:mobile/models/book.dart';
 import 'package:mobile/services/book_service.dart';
-
-import 'dart:convert';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -85,10 +79,7 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             Image.asset('lib/assets/images/window.png'),
                             Transform.translate(
-                              offset: Offset(
-                                0,
-                                constraints.maxWidth * -0.045,
-                              ),
+                              offset: Offset(0, constraints.maxWidth * -0.045),
                               child: Image.asset(
                                 'lib/assets/images/Adventure.png',
                                 width: constraints.maxWidth * 0.625,
@@ -153,10 +144,7 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             Image.asset('lib/assets/images/window.png'),
                             Transform.translate(
-                              offset: Offset(
-                                0,
-                                constraints.maxWidth * -0.045,
-                              ),
+                              offset: Offset(0, constraints.maxWidth * -0.045),
                               child: Image.asset(
                                 'lib/assets/images/Classic_Fiction.png',
                                 width: constraints.maxWidth * 0.625,
@@ -191,10 +179,7 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             Image.asset('lib/assets/images/window.png'),
                             Transform.translate(
-                              offset: Offset(
-                                0,
-                                constraints.maxWidth * -0.045,
-                              ),
+                              offset: Offset(0, constraints.maxWidth * -0.045),
                               child: Image.asset(
                                 'lib/assets/images/Drama_Family.png',
                                 width: constraints.maxWidth * 0.625,
