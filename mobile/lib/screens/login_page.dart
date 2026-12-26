@@ -5,6 +5,8 @@ import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/widgets/primary_button.dart';
 import 'package:mobile/theme/title_design.dart';
 import 'package:mobile/screens/creat_member_page.dart';
+import 'package:mobile/models/api_error.dart';
+import 'package:mobile/services/auth_service.dart';
 class LoginPage extends StatefulWidget{
    const LoginPage({super.key});
 
@@ -14,11 +16,62 @@ class LoginPage extends StatefulWidget{
 class _LoginPageState extends State<LoginPage> {
  bool isPasswordVisible = false;
 bool rememberMe = false;
+final _phoneController = TextEditingController();
+final _passwordController = TextEditingController();
+final _authService = AuthService();
+bool _isLoading = false;
+
+@override
+void dispose() {
+  _phoneController.dispose();
+  _passwordController.dispose();
+  super.dispose();
+}
+Future<void> _submitLogin() async {
+  final phone = _phoneController.text.trim();
+  final password = _passwordController.text;
+
+  if (phone.isEmpty || password.isEmpty) {
+    _showMessage('Enter Your Number And Your Passowrd');
+    return;
+  }
+
+  setState(() => _isLoading = true);
+
+  try {
+    final response = await _authService.login(phone, password);
+    if (!mounted) return;
+
+    _showMessage('Welcom.${response.user.name}!');
+  } on ApiError catch (error) {
+    if (!mounted) return;
+
+    _showMessage(error.message);
+  } catch (error) {
+    debugPrint('Login failed: $error');
+    if (!mounted) return;
+
+    _showMessage('Login failed');
+  } finally {
+    if (mounted) {
+      setState(() => _isLoading = false);
+    }
+  }
+}
+
+void _showMessage(String message) {
+  final messenger = ScaffoldMessenger.of(context);
+  messenger.hideCurrentSnackBar();
+  messenger.showSnackBar(SnackBar(content: Text(message)));
+}
   @override
 
   Widget build(BuildContext context) {
     return Scaffold(
+       resizeToAvoidBottomInset: true,
       body: SafeArea(
+        child:SingleChildScrollView(
+          physics: const ClampingScrollPhysics(),
        child: SizedBox(
   width: double.infinity,
   child: Column(
@@ -69,13 +122,12 @@ Padding(
     alignment: Alignment.center,
     children: [
 
-      // Background Image
       Image.asset(
        'lib/assets/images/login_window.png',width: 400,height: 400,
         fit: BoxFit.fill,
       ),
 
-      // Login Fields will be added here
+    
 Positioned(
   top: 80,
   left: 70,
@@ -83,13 +135,15 @@ Positioned(
     width: 220,
     height: 45,
     child: TextField(
+      controller: _phoneController,
+  keyboardType: TextInputType.phone,
       style: const TextStyle(
         color: AppColors.lightText,
 
       ),
       decoration: InputDecoration(
-        hintText: '  Email/Phone Number',
-        prefixIcon: const Icon(Icons.person_outline),
+        hintText: '  Phone Number',
+        prefixIcon: const Icon(Icons.phone),
         filled: true,
         fillColor: AppColors.card,
         contentPadding: const EdgeInsets.symmetric(vertical: 10),
@@ -107,6 +161,7 @@ Positioned(
     width: 220,
     height: 45,
     child: TextField(
+      controller: _passwordController,
       style: const TextStyle(
         color: AppColors.lightText,
       ),
@@ -187,9 +242,8 @@ Positioned(
     height: 50,
     child: PrimaryButton(
       label: 'Enter Library',
-      onPressed: () {
-        // TODO: Login
-      },
+     onPressed: _submitLogin,
+  isLoading: _isLoading,
     ),
   ),
 ),
@@ -211,7 +265,7 @@ Positioned(
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const CreatMemberPage(),
+       builder: (context) => CreatMemberPage(authService: _authService),
       ),
     );
   },
@@ -235,7 +289,7 @@ Positioned(
   ),
 ),
       
-        
+        ),     
       ),
     
   

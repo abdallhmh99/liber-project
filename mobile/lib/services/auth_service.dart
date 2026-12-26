@@ -23,6 +23,7 @@ class AuthService {
     String locale,
     String borrowerHomeAddress,
     String paymentInfo,
+    String emailAddress,
   ) async {
     await _loadUsers();
 
@@ -34,6 +35,7 @@ class AuthService {
       locale: locale,
       borrowerHomeAddress: borrowerHomeAddress,
       paymentInfo: paymentInfo,
+      emailAddress:emailAddress,
       createdAt: DateTime.now(),
       updatedAt: null,
     );
