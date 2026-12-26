@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:mobile/theme/app_theme.dart';
 
@@ -7,6 +6,7 @@ class BookCard extends StatelessWidget {
   final String author;
   final String? thumbnailUrl;
   final VoidCallback onViewDetails;
+  final String detailsButtonText;
 
   const BookCard({
     super.key,
@@ -14,6 +14,7 @@ class BookCard extends StatelessWidget {
     required this.author,
     this.thumbnailUrl,
     required this.onViewDetails,
+    this.detailsButtonText = 'View Details',
   });
 
   @override
@@ -47,7 +48,6 @@ class BookCard extends StatelessWidget {
           ),
         ),
 
-
         // View Details Button - Outside the Frame
         Transform.translate(
           offset: const Offset(0, -6),
@@ -68,9 +68,9 @@ class BookCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: const Text(
-              'View Details',
-              style: TextStyle(
+            child: Text(
+              detailsButtonText,
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),

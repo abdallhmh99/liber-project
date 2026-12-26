@@ -1,85 +1,22 @@
 
 import 'package:flutter/material.dart';
+
 import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/widgets/book_card.dart';
 import 'package:mobile/widgets/vintage_navigation_bar.dart';
 import 'package:mobile/widgets/ornamented_title.dart';
 import 'package:mobile/widgets/vintage_search_bar.dart';
+import 'package:mobile/models/book.dart';
+import 'package:mobile/models/category.dart';
+import 'package:mobile/widgets/book_details_dialog.dart';
 
 class BooksCollectionPage extends StatefulWidget {
-  const BooksCollectionPage({super.key});
+  final Locale? locale;
 
-  static const List<Map<String, String>> books = [
-    {
-      'title': 'Alice’s Adventures in Wonderland',
-      'author': 'Lewis Carroll',
-      'category': 'Fantasy',
-      'thumbnailUrl': 'lib/assets/images/books/alice-en-256.webp',
-    },
-    {
-      'title': 'The Wonderful Wizard of Oz',
-      'author': 'L. Frank Baum',
-      'category': 'Fantasy',
-      'thumbnailUrl': 'lib/assets/images/books/oz-en-256.webp',
-    },
-    {
-      'title': 'A Christmas Carol',
-      'author': 'Charles Dickens',
-      'category': 'Classic Fiction',
-      'thumbnailUrl': 'lib/assets/images/books/carol-en-256.webp',
-    },
-    {
-      'title': 'Anne of Green Gables',
-      'author': 'L. M. Montgomery',
-      'category': 'Classic Fiction',
-      'thumbnailUrl': 'lib/assets/images/books/anne-en-256.webp',
-    },
-    {
-      'title': 'Heidi',
-      'author': 'Johanna Spyri',
-      'category': 'Adventure',
-      'thumbnailUrl': 'lib/assets/images/books/heidi-en-256.webp',
-    },
-    {
-      'title': 'The Secret Garden',
-      'author': 'Frances Hodgson Burnett',
-      'category': 'Adventure',
-      'thumbnailUrl': 'lib/assets/images/books/secret-garden-en-256.webp',
-    },
-    {
-      'title': 'The Railway Children',
-      'author': 'E. Nesbit',
-      'category': 'Drama & Family',
-      'thumbnailUrl': 'lib/assets/images/books/railway-en-256.webp',
-    },
-    {
-      'title': 'Black Beauty',
-      'author': 'Anna Sewell',
-      'category': 'Drama & Family',
-      'thumbnailUrl': 'lib/assets/images/books/beauty-en-256.webp',
-    },
-    {
-      'title': 'Little Women',
-      'author': 'Louisa May Alcott',
-      'category': 'Drama & Family',
-      'thumbnailUrl': 'lib/assets/images/books/little-women-en-256.webp',
-    },
-    {
-      'title': 'The Wind in the Willows',
-      'author': 'Kenneth Grahame',
-      'category': 'Adventure',
-      'thumbnailUrl': 'lib/assets/images/books/willows-en-256.webp',
-    },
-  ];
-
-  // Book Categories
-  static const List<String> categories = [
-    'All',
-    'Fantasy',
-    'Classic Fiction',
-    'Adventure',
-    'Drama & Family',
-  ];
+  const BooksCollectionPage({
+    super.key,
+    this.locale,
+  });
 
   @override
   State<BooksCollectionPage> createState() =>
@@ -91,22 +28,72 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
   TextEditingController();
 
   String _searchQuery = '';
-  String _selectedCategory = 'All';
+
+  List<Book> _books = [];
+  List<Category> _categories = [];
+
+  bool _isLoading = true;
+
+  // null means all categories.
+  int? _selectedCategoryId;
+
+  // Explore is the active navigation item.
   int _currentIndex = 1;
 
-  List<Map<String, String>> get filteredBooks {
-    return BooksCollectionPage.books.where((book) {
-      final title = book['title']!.toLowerCase();
-      final author = book['author']!.toLowerCase();
-      final query = _searchQuery.toLowerCase();
-      final category = book['category'];
+  Locale get _currentLocale {
+    return widget.locale ??
+        Localizations.maybeLocaleOf(context) ??
+        const Locale('en');
+  }
+
+  String get _languageCode => _currentLocale.languageCode;
+
+  bool get _isArabic => _languageCode == 'ar';
+
+  String get _allCategoriesLabel => _isArabic ? 'الكل' : 'All';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBooks();
+  }
+
+  Future<void> _loadBooks() async {
+    try {
+      final books = await Book.loadBooks();
+      final categories = await Category.loadCategories();
+
+      if (!mounted) return;
+
+      setState(() {
+        _books = books;
+        _categories = categories;
+        _isLoading = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+      });
+
+      debugPrint('Error loading books: $error');
+    }
+  }
+
+  List<Book> get filteredBooks {
+    final query = _searchQuery.toLowerCase();
+
+    return _books.where((book) {
+      final title = book.titleFor(_languageCode).toLowerCase();
+      final author = book.authorFor(_languageCode).toLowerCase();
 
       final matchesSearch =
           title.contains(query) || author.contains(query);
 
       final matchesCategory =
-          _selectedCategory == 'All' ||
-              category == _selectedCategory;
+          _selectedCategoryId == null ||
+              book.categoryId == _selectedCategoryId;
 
       return matchesSearch && matchesCategory;
     }).toList();
@@ -122,29 +109,35 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
         ),
       ),
       builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'Filter by Category',
-                style: TextStyle(
-                  color: AppColors.goldLight,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+        return Directionality(
+          textDirection:
+          _isArabic ? TextDirection.rtl : TextDirection.ltr,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _isArabic
+                      ? 'تصفية حسب التصنيف'
+                      : 'Filter by Category',
+                  style: const TextStyle(
+                    color: AppColors.goldLight,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              ...BooksCollectionPage.categories.map((category) {
-                return ListTile(
+
+                const SizedBox(height: 16),
+
+                ListTile(
                   title: Text(
-                    category,
+                    _allCategoriesLabel,
                     style: const TextStyle(
                       color: AppColors.lightText,
                     ),
                   ),
-                  trailing: _selectedCategory == category
+                  trailing: _selectedCategoryId == null
                       ? const Icon(
                     Icons.check,
                     color: AppColors.goldLight,
@@ -152,13 +145,41 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
                       : null,
                   onTap: () {
                     setState(() {
-                      _selectedCategory = category;
+                      _selectedCategoryId = null;
                     });
+
                     Navigator.pop(context);
                   },
-                );
-              }),
-            ],
+                ),
+
+                ..._categories.map((category) {
+                  final categoryName =
+                  category.nameFor(_languageCode);
+
+                  return ListTile(
+                    title: Text(
+                      categoryName,
+                      style: const TextStyle(
+                        color: AppColors.lightText,
+                      ),
+                    ),
+                    trailing: _selectedCategoryId == category.id
+                        ? const Icon(
+                      Icons.check,
+                      color: AppColors.goldLight,
+                    )
+                        : null,
+                    onTap: () {
+                      setState(() {
+                        _selectedCategoryId = category.id;
+                      });
+
+                      Navigator.pop(context);
+                    },
+                  );
+                }),
+              ],
+            ),
           ),
         );
       },
@@ -173,168 +194,225 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  onPressed: () {
-                    Navigator.maybePop(context);
-                  },
-                  icon: const Icon(Icons.arrow_back),
-                  color: AppColors.goldLight,
-                  tooltip: 'Back',
-                ),
-              ),
+    final keyboardHeight =
+        MediaQuery.of(context).viewInsets.bottom;
 
-              // Library Header
-              Row(
-                children: [
-                  Image.asset(
-                    'lib/assets/images/logo.png',
-                    width: 80,
-                    height: 80,
+    final isKeyboardOpen = keyboardHeight > 0;
+
+    debugPrint('Keyboard height: $keyboardHeight');
+
+    return Scaffold(
+      body: Directionality(
+        textDirection:
+        _isArabic ? TextDirection.rtl : TextDirection.ltr,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.maybePop(context);
+                    },
+                    icon: Icon(
+                      _isArabic
+                          ? Icons.arrow_forward
+                          : Icons.arrow_back,
+                    ),
+                    color: AppColors.goldLight,
+                    tooltip: _isArabic ? 'رجوع' : 'Back',
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
+                ),
+
+                // Library Header
+                Row(
+                  children: [
+                    Image.asset(
+                      'lib/assets/images/logo.png',
+                      width: 80,
+                      height: 80,
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _isArabic
+                                ? 'جامعة\nدمشق'
+                                : 'DAMASCUS\nUNIVERSITY',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.copyWith(fontSize: 22),
+                          ),
+
+                          const SizedBox(height: 2),
+
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '✦──',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(fontSize: 12),
+                              ),
+
+                              const SizedBox(width: 4),
+
+                              Text(
+                                _isArabic ? 'مكتبة' : 'LIBRARY',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+
+                              const SizedBox(width: 4),
+
+                              Text(
+                                '──✦',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(fontSize: 12),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    Image.asset(
+                      'lib/assets/images/user.png',
+                      width: 60,
+                      height: 60,
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 28),
+
+                // Books Collection Title
+                OrnamentedTitle(
+                  title: _isArabic
+                      ? 'مجموعة الكتب'
+                      : 'Books Collection',
+                  color: AppColors.gold,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontSize: 20),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Search Bar with circular Filter Button
+                VintageSearchBar(
+                  controller: _searchController,
+                  hintText: _isArabic
+                      ? 'ابحث عن كتاب أو مؤلف...'
+                      : 'Search for books, authors...',
+                  isArabic: _isArabic,
+                  onChanged: (value) {
+                    setState(() {
+                      _searchQuery = value.trim();
+                    });
+                  },
+                  onFilterPressed: _showCategoryFilter,
+                ),
+
+                const SizedBox(height: 20),
+
+                // Books Grid
+                Expanded(
+                  child: _isLoading
+                      ? const Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.goldLight,
+                    ),
+                  )
+                      : filteredBooks.isEmpty
+                      ? Center(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'DAMASCUS\nUNIVERSITY',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleLarge
-                              ?.copyWith(fontSize: 22),
+                        const Icon(
+                          Icons.menu_book_rounded,
+                          color: AppColors.goldLight,
+                          size: 52,
                         ),
-                        const SizedBox(height: 2),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '✦──',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(fontSize: 12),
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              'LIBRARY',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              '──✦',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(fontSize: 12),
-                            ),
-                          ],
+
+                        const SizedBox(height: 14),
+
+                        Text(
+                          _isArabic
+                              ? 'لم يتم العثور على كتب'
+                              : 'No books found',
+                          style: const TextStyle(
+                            color: AppColors.goldLight,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
+                  )
+                      : GridView.builder(
+                    itemCount: filteredBooks.length,
+                    gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 6,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: 0.50,
+                    ),
+                    itemBuilder: (context, index) {
+                      final book = filteredBooks[index];
+
+                      return BookCard(
+                        title: book.titleFor(_languageCode),
+                        author: book.authorFor(_languageCode),
+                        thumbnailUrl:
+                        book.thumbnailUrlFor(_languageCode),
+                        detailsButtonText: _isArabic
+                            ? 'عرض التفاصيل'
+                            : 'View Details',
+                        onViewDetails: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return BookDetailsDialog(
+                                book: book,
+                                locale: _currentLocale,
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
                   ),
-                  Image.asset(
-                    'lib/assets/images/user.png',
-                    width: 60,
-                    height: 60,
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 28),
-
-              // Books Collection Title
-              OrnamentedTitle(
-                title: 'Books Collection',
-                color: AppColors.gold,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(fontSize: 20),
-              ),
-
-              const SizedBox(height: 20),
-
-              // Search Bar with integrated Filter Button
-              VintageSearchBar(
-                controller: _searchController,
-                hintText: 'Search for books, authors...',
-                onChanged: (value) {
-                  setState(() {
-                    _searchQuery = value.trim();
-                  });
-                },
-                onFilterPressed: _showCategoryFilter,
-              ),
-
-              const SizedBox(height: 20),
-
-              // Books Grid
-              Expanded(
-                child: filteredBooks.isEmpty
-                    ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.menu_book_rounded,
-                        color: AppColors.goldLight,
-                        size: 52,
-                      ),
-                      const SizedBox(height: 14),
-                      const Text(
-                        'No books found',
-                        style: TextStyle(
-                          color: AppColors.goldLight,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-                    : GridView.builder(
-                  itemCount: filteredBooks.length,
-                  gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 6,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 0.50,
-                  ),
-                  itemBuilder: (context, index) {
-                    final book = filteredBooks[index];
-
-                    return BookCard(
-                      title: book['title']!,
-                      author: book['author']!,
-                      thumbnailUrl: book['thumbnailUrl'],
-                      onViewDetails: () {},
-                    );
-                  },
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
 
-      // Bottom Navigation
-      bottomNavigationBar: SafeArea(
+      bottomNavigationBar: isKeyboardOpen
+          ? null
+          : SafeArea(
         child: VintageNavigationBar(
           currentIndex: _currentIndex,
           onTap: (index) {
@@ -342,6 +420,21 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
               _currentIndex = index;
             });
           },
+          labels: _isArabic
+              ? const [
+            'الرئيسية',
+            'بحث',
+            'مكتبتي',
+            'الإشعارات',
+            'الإعدادات',
+          ]
+              : const [
+            'Home',
+            'Explore',
+            'My Library',
+            'Notifications',
+            'Settings',
+          ],
         ),
       ),
     );

@@ -1,3 +1,4 @@
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ class VintageNavigationBar extends StatelessWidget {
     'Notifications',
     'Settings',
   ];
+
   final int currentIndex;
   final ValueChanged<int> onTap;
   final bool showNotificationDot;
@@ -27,7 +29,7 @@ class VintageNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xff200d17),
+      color: Colors.transparent,
       child: SafeArea(
         top: false,
         child: LayoutBuilder(
@@ -38,6 +40,7 @@ class VintageNavigationBar extends StatelessWidget {
               0.0,
               MediaQuery.textScalerOf(context).scale(font) - font,
             );
+
             return SizedBox(
               height: 72 * scale + extra,
               child: CustomPaint(
@@ -114,6 +117,7 @@ class VintageNavigationBar extends StatelessWidget {
 
 class _GildedFrame extends CustomPainter {
   const _GildedFrame(this.index, this.scale);
+
   final int index;
   final double scale;
 
@@ -122,6 +126,7 @@ class _GildedFrame extends CustomPainter {
     c.scale(scale);
     final w = size.width / scale, h = size.height / scale, x = w / 2;
     final b = h - 6;
+
     final frame = Path()
       ..moveTo(0, 42)
       ..quadraticBezierTo(0, 15, 22, 15)
@@ -134,26 +139,42 @@ class _GildedFrame extends CustomPainter {
       ..lineTo(22, b)
       ..quadraticBezierTo(0, b, 0, 42)
       ..close();
+
     final bounds = Rect.fromLTWH(0, 0, w, h);
+
     c.drawPath(
       frame,
       Paint()
         ..shader = const LinearGradient(
-          colors: [Color(0xff140912), Color(0xff321a24), Color(0xff170a13)],
+          colors: [
+            Color(0xff140912),
+            Color(0xff321a24),
+            Color(0xff170a13),
+          ],
         ).createShader(bounds),
     );
+
     final center = Offset(7 + (w - 14) * (index + .5) / 5, 48);
+
     c.save();
     c.clipPath(frame);
+
     c.drawCircle(
       center,
       46,
       Paint()
         ..shader = const RadialGradient(
-          colors: [Color(0x997e4217), Color(0x00532b10)],
-        ).createShader(Rect.fromCircle(center: center, radius: 46)),
+          colors: [
+            Color(0x997e4217),
+            Color(0x00532b10),
+          ],
+        ).createShader(
+          Rect.fromCircle(center: center, radius: 46),
+        ),
     );
+
     c.restore();
+
     final gold = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2
@@ -167,6 +188,7 @@ class _GildedFrame extends CustomPainter {
           Color(0xffefbc80),
         ],
       ).createShader(bounds);
+
     c.drawPath(
       frame,
       Paint()
@@ -174,15 +196,21 @@ class _GildedFrame extends CustomPainter {
         ..strokeWidth = 3.5
         ..style = PaintingStyle.stroke,
     );
+
     c.drawPath(frame, gold);
+
     c.drawLine(
       Offset(center.dx - 22, b),
       Offset(center.dx + 22, b),
       Paint()
         ..strokeWidth = 3
         ..color = const Color(0xffffaa38)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+        ..maskFilter = const MaskFilter.blur(
+          BlurStyle.normal,
+          4,
+        ),
     );
+
     c.drawLine(
       Offset(center.dx - 19, b),
       Offset(center.dx + 19, b),
@@ -190,12 +218,15 @@ class _GildedFrame extends CustomPainter {
         ..color = const Color(0xffffdd97)
         ..strokeWidth = 1.35,
     );
+
     for (final mirror in [false, true]) {
       c.save();
+
       if (mirror) {
         c.translate(w, 0);
         c.scale(-1, 1);
       }
+
       final curl = Path()
         ..moveTo(1, 31)
         ..quadraticBezierTo(0, 13, 12, 16)
@@ -208,10 +239,13 @@ class _GildedFrame extends CustomPainter {
         ..moveTo(0, 37)
         ..lineTo(3, 40)
         ..lineTo(0, 43);
+
       c.drawPath(curl, gold..strokeWidth = .85);
       c.restore();
     }
+
     c.translate(x, 10);
+
     final star = Path()
       ..moveTo(0, -9)
       ..lineTo(2, -2)
@@ -222,6 +256,7 @@ class _GildedFrame extends CustomPainter {
       ..lineTo(-8, 0)
       ..lineTo(-2, -2)
       ..close();
+
     c.drawPath(
       star,
       Paint()
@@ -230,7 +265,12 @@ class _GildedFrame extends CustomPainter {
         ..strokeWidth = 2
         ..color = const Color(0xff210f16),
     );
-    c.drawPath(star, Paint()..color = const Color(0xff9e5738));
+
+    c.drawPath(
+      star,
+      Paint()..color = const Color(0xff9e5738),
+    );
+
     for (final length in [9.0, 8.0, 11.0, 8.0]) {
       c.drawPath(
         Path()
@@ -240,6 +280,7 @@ class _GildedFrame extends CustomPainter {
           ..close(),
         Paint()..color = const Color(0xffffdea0),
       );
+
       c.rotate(math.pi / 2);
     }
   }
@@ -251,28 +292,46 @@ class _GildedFrame extends CustomPainter {
 
 class _Emblem extends CustomPainter {
   const _Emblem(this.index, this.active, this.badge);
+
   final int index;
   final bool active, badge;
+
   @override
   void paint(Canvas c, Size size) {
     c.scale(size.width / 24);
+
     final metal = Paint()
       ..shader = LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: active
-            ? const [Color(0xffffe6a5), Color(0xffffbd49), Color(0xffffedbd)]
-            : const [Color(0xffffdbaf), Color(0xffb27c61), Color(0xffe3b99b)],
+            ? const [
+          Color(0xffffe6a5),
+          Color(0xffffbd49),
+          Color(0xffffedbd),
+        ]
+            : const [
+          Color(0xffffdbaf),
+          Color(0xffb27c61),
+          Color(0xffe3b99b),
+        ],
       ).createShader(const Rect.fromLTWH(2, 2, 20, 20));
+
     final dark = Paint()..color = const Color(0xff431f19);
-    if (active)
+
+    if (active) {
       c.drawCircle(
         const Offset(12, 13),
         9,
         Paint()
           ..color = const Color(0x99ffb22f)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+          ..maskFilter = const MaskFilter.blur(
+            BlurStyle.normal,
+            6,
+          ),
       );
+    }
+
     switch (index) {
       case 0:
         c.drawPath(
@@ -296,32 +355,51 @@ class _Emblem extends CustomPainter {
             ..close(),
           metal,
         );
+
       case 1:
         metal
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..strokeCap = StrokeCap.round;
+
         c.drawCircle(const Offset(10, 10), 6.4, metal);
+
         c.drawLine(
           const Offset(15, 15),
           const Offset(21, 21),
           metal..strokeWidth = 2.6,
         );
+
       case 2:
         for (int i = 0; i < 3; i++) {
           c.save();
           c.translate(1 + i * 6.6, 21);
+
           if (i == 2) c.rotate(-.21);
+
           final top = i == 1 ? -18.0 : -15.0;
+
           c.drawRRect(
-            RRect.fromLTRBR(0, top, 5, 0, const Radius.circular(.7)),
+            RRect.fromLTRBR(
+              0,
+              top,
+              5,
+              0,
+              const Radius.circular(.7),
+            ),
             metal,
           );
+
           for (final y in [top + 2, top + 4, -3.0]) {
-            c.drawRect(Rect.fromLTWH(.6, y, 3.8, 1), dark);
+            c.drawRect(
+              Rect.fromLTWH(.6, y, 3.8, 1),
+              dark,
+            );
           }
+
           c.restore();
         }
+
       case 3:
         c.drawPath(
           Path()
@@ -334,9 +412,18 @@ class _Emblem extends CustomPainter {
             ..close(),
           metal,
         );
-        c.drawArc(const Rect.fromLTWH(9, 16, 6, 6), 0, math.pi, true, metal);
+
+        c.drawArc(
+          const Rect.fromLTWH(9, 16, 6, 6),
+          0,
+          math.pi,
+          true,
+          metal,
+        );
+
         if (badge) {
           c.drawCircle(const Offset(21, 5), 4.6, dark);
+
           c.drawCircle(
             const Offset(21, 5),
             3.7,
@@ -344,19 +431,34 @@ class _Emblem extends CustomPainter {
               ..shader = const RadialGradient(
                 center: Alignment.topLeft,
                 radius: 1.2,
-                colors: [Color(0xffff9271), Color(0xffba2834)],
-              ).createShader(const Rect.fromLTWH(17, 1, 8, 8)),
+                colors: [
+                  Color(0xffff9271),
+                  Color(0xffba2834),
+                ],
+              ).createShader(
+                const Rect.fromLTWH(17, 1, 8, 8),
+              ),
           );
         }
+
       case 4:
         c.translate(12, 12);
+
         for (int i = 0; i < 8; i++) {
           c.drawRRect(
-            RRect.fromLTRBR(-1.7, -10, 1.7, -6, const Radius.circular(.7)),
+            RRect.fromLTRBR(
+              -1.7,
+              -10,
+              1.7,
+              -6,
+              const Radius.circular(.7),
+            ),
             metal,
           );
+
           c.rotate(math.pi / 4);
         }
+
         c.drawCircle(
           Offset.zero,
           5.7,
@@ -369,5 +471,7 @@ class _Emblem extends CustomPainter {
 
   @override
   bool shouldRepaint(_Emblem old) =>
-      old.index != index || old.active != active || old.badge != badge;
+      old.index != index ||
+          old.active != active ||
+          old.badge != badge;
 }

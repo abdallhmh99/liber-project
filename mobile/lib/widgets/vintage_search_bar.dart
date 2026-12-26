@@ -10,12 +10,14 @@ class VintageSearchBar extends StatelessWidget {
     this.controller,
     this.hintText = 'Search for a book or category...',
     this.onFilterPressed,
+    this.isArabic = false,
   });
 
   final ValueChanged<String> onChanged;
   final TextEditingController? controller;
   final String hintText;
   final VoidCallback? onFilterPressed;
+  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
@@ -44,70 +46,77 @@ class VintageSearchBar extends StatelessWidget {
 
           return SizedBox(
             height: math.max(72.0, height).toDouble(),
-            child: Stack(
-              alignment: Alignment.center,
+            child: Row(
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  height: height,
-                  child: const RepaintBoundary(
-                    child: CustomPaint(
-                      painter: _FramePainter(),
-                    ),
-                  ),
-                ),
-
-                TextField(
-                  controller: controller,
-                  onChanged: onChanged,
-                  textInputAction: TextInputAction.search,
-                  textAlignVertical: TextAlignVertical.center,
-                  cursorColor: ink,
-                  style: style,
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    isCollapsed: true,
-                    contentPadding: EdgeInsets.only(
-                      left: 47 * scale,
-                      right: 48 * scale,
-                    ),
-                    hintText: hintText,
-                    hintStyle: style.copyWith(
-                      color: const Color(0xff593329),
-                    ),
-                  ),
-                ),
-
-                if (onFilterPressed != null)
-                  Positioned(
-                    right: 7 * scale,
-                    top: 0,
-                    bottom: 0,
-                    child: Center(
-                      child: Material(
-                        color: const Color(0xffe0ab7c),
-                        shape: CircleBorder(
-                          side: BorderSide(
-                            color: const Color(0xffefbd7f),
-                            width: 1.2,
-                          ),
-                        ),
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: onFilterPressed,
-                          child: SizedBox(
-                            width: 32 * scale,
-                            height: 32 * scale,
-                            child: Icon(
-                              Icons.tune,
-                              color: ink,
-                              size: 17 * scale,
+                Expanded(
+                  child: SizedBox(
+                    height: height,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          height: height,
+                          child: const RepaintBoundary(
+                            child: CustomPaint(
+                              painter: _FramePainter(),
                             ),
                           ),
                         ),
+
+                        TextField(
+                          controller: controller,
+                          onChanged: onChanged,
+                          textInputAction: TextInputAction.search,
+                          textDirection: isArabic
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                          textAlignVertical: TextAlignVertical.center,
+                          cursorColor: ink,
+                          style: style,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            isCollapsed: true,
+                            contentPadding: EdgeInsets.only(
+                              left: 47 * scale,
+                              right: 48 * scale,
+                            ),
+                            hintText: hintText,
+                            hintStyle: style.copyWith(
+                              color: const Color(0xff593329),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                if (onFilterPressed != null) ...[
+                  const SizedBox(width: 8),
+
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: const Color(0xff271019),
+                      border: Border.all(
+                        color: const Color(0xffe2aa69),
+                        width: 1.3,
+                      ),
+                    ),
+                    child: IconButton(
+                      onPressed: onFilterPressed,
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(
+                        Icons.tune,
+                        color: Color(0xffe2aa69),
+                        size: 21,
                       ),
                     ),
                   ),
+                ],
               ],
             ),
           );
@@ -162,7 +171,7 @@ class _FramePainter extends CustomPainter {
     );
 
     final paper = RRect.fromRectAndRadius(
-      Rect.fromLTRB(6, 3.4, w - 41, mid * 2 - 3.4),
+      Rect.fromLTRB(6, 3.4, w - 6, mid * 2 - 3.4),
       const Radius.circular(13),
     );
 

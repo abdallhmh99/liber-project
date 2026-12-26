@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "title": "مغامرات أليس في بلاد العجائب",
+    "author": "لويس كارول",
+    "description": "تتبع أليس أرنباً أبيض غامضاً، لتجد نفسها في عالم خيالي غريب مليء بالمخلوقات غير المألوفة والشخصيات العجيبة والمغامرات الاستثنائية. وخلال رحلتها، تواجه مواقف غير متوقعة تتحدى خيالها وطريقتها في فهم العالم من حولها.",
+    "cover_url": "covers/alice-ar-640.webp",
+    "thumbnail_url": "covers/alice-ar-256.webp",
+    "category": {
+      "id": 1,
+      "name_ar": "الفانتازيا",
+      "name_en": "Fantasy"
+    },
+    "original_publication_year": "1865",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "Alice’s Adventures in Wonderland",
+        "author": "Lewis Carroll",
+        "description": "Alice follows a mysterious white rabbit and discovers a strange fantasy world filled with unusual creatures, curious characters, and extraordinary adventures. Throughout her journey, she encounters unexpected situations that challenge her imagination and understanding of the world.",
+        "cover_url": "covers/alice-en-640.webp",
+        "thumbnail_url": "covers/alice-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "title": "الساحر العجيب في أوز",
+    "author": "ليمان فرانك بوم",
+    "description": "تنقل عاصفة قوية الفتاة دوروثي من منزلها في ولاية كانساس إلى أرض أوز السحرية. وخلال رحلتها على الطريق الأصفر، تلتقي بفزّاعة ورجل مصنوع من القصدير وأسد جبان. ينطلق الأصدقاء معاً لمقابلة ساحر أوز، حيث يأمل كل واحد منهم بالحصول على شيء يعتقد أنه ينقصه.",
+    "cover_url": "covers/oz-ar-640.webp",
+    "thumbnail_url": "covers/oz-ar-256.webp",
+    "category": {
+      "id": 1,
+      "name_ar": "الفانتازيا",
+      "name_en": "Fantasy"
+    },
+    "original_publication_year": "1900",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "The Wonderful Wizard of Oz",
+        "author": "L. Frank Baum",
+        "description": "Dorothy is carried by a powerful storm from her home in Kansas to the magical Land of Oz. Along the Yellow Brick Road, she meets a Scarecrow, a Tin Woodman, and a Cowardly Lion. Together, they travel to meet the Wizard of Oz, each hoping to find something they believe they are missing.",
+        "cover_url": "covers/oz-en-640.webp",
+        "thumbnail_url": "covers/oz-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "title": "ترنيمة عيد الميلاد",
+    "author": "تشارلز ديكنز",
+    "description": "إبينيزر سكروج رجل ثري لكنه أناني، يكره عيد الميلاد ولا يُظهر الكثير من اللطف تجاه الآخرين. في ليلة عيد الميلاد، تزوره ثلاثة أرواح غامضة تأخذه في رحلات عبر ماضيه وحاضره ومستقبله المحتمل. تساعده هذه الزيارات على إدراك أهمية اللطف والكرم والتعاطف مع الآخرين.",
+    "cover_url": "covers/carol-ar-640.webp",
+    "thumbnail_url": "covers/carol-ar-256.webp",
+    "category": {
+      "id": 2,
+      "name_ar": "الأدب الكلاسيكي",
+      "name_en": "Classic Fiction"
+    },
+    "original_publication_year": "1843",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "A Christmas Carol",
+        "author": "Charles Dickens",
+        "description": "Ebenezer Scrooge is a wealthy but selfish man who dislikes Christmas and shows little kindness toward others. On Christmas Eve, he is visited by three mysterious spirits who take him through his past, present, and possible future. Their visits help him understand the importance of kindness, generosity, and compassion.",
+        "cover_url": "covers/carol-en-640.webp",
+        "thumbnail_url": "covers/carol-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "title": "آن في المرتفعات الخضراء",
+    "author": "لوسي مود مونتغمري",
+    "description": "آن شيرلي فتاة يتيمة تتميز بخيال واسع وكثرة الكلام، ويتم إرسالها عن طريق الخطأ للعيش مع ماثيو وماريلا كاثبرت، وهما أخ وأخت غير متزوجين يعيشان في جزيرة الأمير إدوارد. وبفضل شخصيتها الحيوية وخيالها الواسع وإصرارها، تبدأ تدريجياً بإضفاء السعادة والتغيير على حياتهما وعلى المجتمع المحيط بهما.",
+    "cover_url": "covers/anne-ar-640.webp",
+    "thumbnail_url": "covers/anne-ar-256.webp",
+    "category": {
+      "id": 2,
+      "name_ar": "الأدب الكلاسيكي",
+      "name_en": "Classic Fiction"
+    },
+    "original_publication_year": "1908",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "Anne of Green Gables",
+        "author": "L. M. Montgomery",
+        "description": "Anne Shirley is an imaginative and talkative orphan who is mistakenly sent to live with Matthew and Marilla Cuthbert, an unmarried brother and sister on Prince Edward Island. Her lively personality, strong imagination, and determination gradually bring happiness and change to their lives and the community around them.",
+        "cover_url": "covers/anne-en-640.webp",
+        "thumbnail_url": "covers/anne-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "title": "هايدي",
+    "author": "يوهانا شبيري",
+    "description": "هايدي فتاة يتيمة صغيرة تذهب للعيش مع جدها في جبال الألب السويسرية الجميلة. تجلب شخصيتها المرحة وحبها للطبيعة الدفء إلى حياة جدها. وفي وقت لاحق، تنتقل إلى المدينة لمرافقة فتاة صغيرة تُدعى كلارا، لكنها تستمر في الاشتياق إلى الجبال وحياتها البسيطة في الريف.",
+    "cover_url": "covers/heidi-ar-640.webp",
+    "thumbnail_url": "covers/heidi-ar-256.webp",
+    "category": {
+      "id": 3,
+      "name_ar": "المغامرة",
+      "name_en": "Adventure"
+    },
+    "original_publication_year": "1881",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "Heidi",
+        "author": "Johanna Spyri",
+        "description": "Heidi is a young orphan who goes to live with her grandfather in the beautiful Swiss Alps. Her cheerful personality and love of nature bring warmth to her grandfather's life. Later, she moves to the city to accompany a young girl named Clara, but she continues to miss the mountains and her simple life in the countryside.",
+        "cover_url": "covers/heidi-en-640.webp",
+        "thumbnail_url": "covers/heidi-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "title": "الحديقة السرّية",
+    "author": "فرانسيس هودجسون بورنيت",
+    "description": "ماري لينوكس فتاة صغيرة تشعر بالوحدة، تنتقل للعيش في منزل عمها الكبير في إنجلترا بعد وفاة والديها. وهناك تكتشف حديقة مخفية ومهملة منذ سنوات. وبمساعدة أصدقاء جدد، تبدأ ماري بإعادة إحياء الحديقة، وتكتشف أسراراً تؤدي تدريجياً إلى تغيير حياتها وحياة الأشخاص المحيطين بها.",
+    "cover_url": "covers/secret-garden-ar-640.webp",
+    "thumbnail_url": "covers/secret-garden-ar-256.webp",
+    "category": {
+      "id": 3,
+      "name_ar": "المغامرة",
+      "name_en": "Adventure"
+    },
+    "original_publication_year": "1911",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "The Secret Garden",
+        "author": "Frances Hodgson Burnett",
+        "description": "Mary Lennox is a lonely young girl who moves to her uncle's large estate in England after losing her parents. There, she discovers a hidden, neglected garden. With the help of new friends, Mary begins restoring the garden and uncovers secrets that gradually transform her life and the lives of those around her.",
+        "cover_url": "covers/secret-garden-en-640.webp",
+        "thumbnail_url": "covers/secret-garden-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "title": "أطفال السكك الحديدية",
+    "author": "إديث نيسبت",
+    "description": "بعد ابتعاد والدهم عن المنزل بشكل مفاجئ، ينتقل ثلاثة أطفال مع والدتهم إلى منزل قريب من خط السكك الحديدية في الريف. يجد الأطفال الصداقة والمغامرات والتجارب المهمة من خلال زياراتهم اليومية إلى محطة القطار. وتتناول قصتهم الروابط العائلية واللطف والشجاعة والأمل.",
+    "cover_url": "covers/railway-ar-640.webp",
+    "thumbnail_url": "covers/railway-ar-256.webp",
+    "category": {
+      "id": 4,
+      "name_ar": "الدراما والعائلة",
+      "name_en": "Drama & Family"
+    },
+    "original_publication_year": "1906",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "The Railway Children",
+        "author": "E. Nesbit",
+        "description": "After their father is unexpectedly taken away, three children move with their mother to a house near a railway line in the countryside. They find friendship, adventure, and meaningful experiences through their daily visits to the railway. Their story explores family bonds, kindness, courage, and hope.",
+        "cover_url": "covers/railway-en-640.webp",
+        "thumbnail_url": "covers/railway-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "title": "الجمال الأسود",
+    "author": "آنا سويل",
+    "description": "تُروى القصة من منظور حصان يُدعى الجمال الأسود، وتتابع حياته أثناء انتقاله بين ملاك مختلفين، حيث يختبر المعاملة الطيبة والقسوة. ومن خلال رحلته، تسلط الرواية الضوء على أهمية معاملة الحيوانات بالرعاية والاحترام والرحمة.",
+    "cover_url": "covers/beauty-ar-640.webp",
+    "thumbnail_url": "covers/beauty-ar-256.webp",
+    "category": {
+      "id": 4,
+      "name_ar": "الدراما والعائلة",
+      "name_en": "Drama & Family"
+    },
+    "original_publication_year": "1877",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "Black Beauty",
+        "author": "Anna Sewell",
+        "description": "Told from the perspective of a horse named Black Beauty, the story follows his life as he moves between different owners and experiences both kindness and cruelty. Through his journey, the novel highlights the importance of treating animals with care, respect, and compassion.",
+        "cover_url": "covers/beauty-en-640.webp",
+        "thumbnail_url": "covers/beauty-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "title": "نساء صغيرات",
+    "author": "لويزا ماي ألكوت",
+    "description": "تتناول الرواية حياة أربع أخوات: ميغ وجو وبيث وآيمي مارش، أثناء نشأتهن مع والدتهن خلال الحرب الأهلية الأمريكية. تتميز كل أخت بشخصية وأحلام وتحديات مختلفة. ويخضن معاً تجارب تتعلق بالصداقة والتحديات العائلية والنضج الشخصي وأهمية الحب والتفاهم.",
+    "cover_url": "covers/little-women-ar-640.webp",
+    "thumbnail_url": "covers/little-women-ar-256.webp",
+    "category": {
+      "id": 4,
+      "name_ar": "الدراما والعائلة",
+      "name_en": "Drama & Family"
+    },
+    "original_publication_year": "1868–1869",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "Little Women",
+        "author": "Louisa May Alcott",
+        "description": "The novel follows the lives of four sisters—Meg, Jo, Beth, and Amy March—as they grow up with their mother during the American Civil War. Each sister has a different personality, dreams, and challenges. Together, they experience friendship, family struggles, personal growth, and the importance of love and understanding.",
+        "cover_url": "covers/little-women-en-640.webp",
+        "thumbnail_url": "covers/little-women-en-256.webp"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "title": "الريح في أشجار الصفصاف",
+    "author": "كينيث غراهام",
+    "description": "يترك الخلد تنظيف بيته في يوم ربيعي ويخرج في نزهة نهرية مع صديقه جرذ الماء. تقودهما رحلاتهما إلى أعماق الغابة البرية، ثم يتعاونان مع الغرير لوضع خطة جريئة تساعد صديقهما العلجوم المتهور على استعادة منزله.",
+    "cover_url": "covers/willows-ar-640.webp",
+    "thumbnail_url": "covers/willows-ar-256.webp",
+    "category": {
+      "id": 3,
+      "name_ar": "المغامرة",
+      "name_en": "Adventure"
+    },
+    "original_publication_year": "1908",
+    "quantity": 4,
+    "price": "15.00",
+    "borrow_count": 0,
+    "is_favorite": false,
+    "translations": {
+      "en": {
+        "title": "The Wind in the Willows",
+        "author": "Kenneth Grahame",
+        "description": "Mole abandons his spring cleaning for a day on the river with Rat. Their quiet outings give way to a journey through the Wild Wood and a daring plan with Badger to help their reckless friend Toad win back his home.",
+        "cover_url": "covers/willows-en-640.webp",
+        "thumbnail_url": "covers/willows-en-256.webp"
+      }
+    }
+  }
+]
