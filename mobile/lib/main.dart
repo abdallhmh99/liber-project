@@ -5,8 +5,6 @@ import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/widgets/primary_button.dart';
 import 'package:mobile/screens/home_page.dart';
-import 'package:mobile/screens/login_page.dart';
-import 'package:mobile/services/local_json.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +20,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       builder: (context, child) => AppBackground(child: child!),
-      home: const HomePage(),
+      home: const LoginPage(),
     );
   }
 }

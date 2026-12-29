@@ -9,10 +9,7 @@ class CategoryService {
     final data = await LocalJson.readList(ApiConfig.categories);
 
     categories = data
-        .map(
-          (category) =>
-              Category.fromJson(category as Map<String, dynamic>),
-        )
+        .map((category) => Category.fromJson(category as Map<String, dynamic>))
         .toList();
 
     return categories;
