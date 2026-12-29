@@ -4,12 +4,13 @@ import 'package:mobile/services/local_json.dart';
 
 class BookService {
   List<Book> books = [];
+
   Future<List<Book>> fetchBooks() async {
     final data = await LocalJson.readList(ApiConfig.books);
 
-    for (var book in data) {
-      books.add(Book.fromJson(book));
-    }
+    books = data
+        .map((book) => Book.fromJson(book as Map<String, dynamic>))
+        .toList();
 
     return books;
   }
@@ -19,7 +20,7 @@ class BookService {
       await fetchBooks();
     }
 
-    final featuredBooks = List<Book>.of(books)
+    final featuredBooks = books.where((book) => book.quantity > 0).toList()
       ..sort((a, b) {
         final borrowCountComparison = b.borrowCount.compareTo(a.borrowCount);
         if (borrowCountComparison != 0) {
@@ -50,9 +51,7 @@ class BookService {
       await fetchBooks();
     }
 
-    return books
-        .where((book) => book.category.id == categoryId)
-        .toList();
+    return books.where((book) => book.category.id == categoryId).toList();
   }
 
   Future<List<Book>> searchBooks(String query) async {

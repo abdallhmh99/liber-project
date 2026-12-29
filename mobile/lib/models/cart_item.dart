@@ -10,7 +10,7 @@ class CartItem {
     : returnDate = returnDate ?? DateTime.now().add(const Duration(days: 7));
 
   void protection() {
-    if (quantity > book.quantity) {
+    if (quantity > book.quantity || quantity <= 0) {
       throw Exception('quantity of ${book.id} / ${book.title} not enough');
     }
     final now = DateTime.now();

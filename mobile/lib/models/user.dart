@@ -4,12 +4,13 @@ class User {
     required this.name,
     required this.phone,
     required this.role,
-    required this.locale,
-    required this.borrowerHomeAddress,
-    required this.paymentInfo,
+    this.locale,
+    this.borrowerHomeAddress,
+    this.paymentInfo,
     required this.createdAt,
-    required this.updatedAt,
     required this.emailAddress,
+    this.updatedAt,
+
   });
 
   final int id;
@@ -19,7 +20,7 @@ class User {
   final String role;
   final String? locale;
   final String? borrowerHomeAddress;
-  final String paymentInfo;
+  final String? paymentInfo;
   final DateTime createdAt;
   final DateTime? updatedAt;
 

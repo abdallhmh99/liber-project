@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/theme/app_background.dart';
 import 'package:mobile/theme/app_theme.dart';
-import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/widgets/primary_button.dart';
 import 'package:mobile/theme/title_design.dart';
 import 'package:mobile/screens/home_page.dart';
@@ -90,8 +89,8 @@ void _showMessage(String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-  @override 
-  Widget build (BuildContext context){
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
   backgroundColor: Colors.transparent,
