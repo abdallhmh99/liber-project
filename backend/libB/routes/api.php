@@ -1,12 +1,32 @@
 <?php
 
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\BorrowOrderController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BorrowOrderController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\CategoryController;
+
+// User
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+// Books
+Route::post('/books', [BookController::class, 'store']);
+Route::get('/books', [BookController::class, 'viewBooks']);
+Route::get('/books/search', [BookController::class, 'searchBooks']);
+Route::get('/books/{id}', [BookController::class, 'show']);
+
+// Categories
+Route::post('/categories', [CategoryController::class, 'store']);
+
+// Authentication
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+// Borrow Orders
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
