@@ -85,7 +85,7 @@ void main() {
     await tap(tester, find.byTooltip('Account'));
     await tap(tester, find.text('Logout'));
     expect(find.byType(LoginPage), findsOneWidget);
-    await tap(tester, find.text('Enter Library'));
+    await tap(tester, find.text('Preview Library'));
     expect(find.byType(HomePage), findsOneWidget);
   });
 }

@@ -1,3 +1,4 @@
+import 'package:mobile/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/screens/borrow_cart_page.dart';
 import 'package:mobile/screens/login_page.dart';
@@ -66,10 +67,13 @@ class HomeHeader extends StatelessWidget {
               ),
             ),
           ],
-          onSelected: (_) => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const LoginPage()),
-          ),
+          onSelected: (_) {
+            AuthService.shared.logout();
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const LoginPage()),
+              (_) => false,
+            );
+          },
           child: Image.asset(
             'lib/assets/images/user.png',
             width: 54,

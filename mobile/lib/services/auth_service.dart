@@ -5,6 +5,8 @@ import 'package:mobile/models/user.dart';
 import 'package:mobile/services/local_json.dart';
 
 class AuthService {
+  static final shared = AuthService();
+
   AuthService({
     this.sessionDuration = const Duration(minutes: 30),
     this._readResponse = LocalJson.readObject,
@@ -24,6 +26,7 @@ class AuthService {
     required String name,
     required String phone,
     required String password,
+    String? emailAddress,
     String locale = 'en',
     String? borrowerHomeAddress,
     String? paymentInfo,
@@ -71,6 +74,7 @@ class AuthService {
       locale: locale,
       borrowerHomeAddress: borrowerHomeAddress,
       paymentInfo: paymentInfo,
+      emailAddress: emailAddress,
       createdAt: DateTime.now(),
     );
     _users[phone] = user;

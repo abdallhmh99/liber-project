@@ -3,9 +3,88 @@ import 'package:mobile/theme/app_background.dart';
 import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/widgets/primary_button.dart';
 import 'package:mobile/theme/title_design.dart';
+import 'package:mobile/screens/home_page.dart';
+import 'package:mobile/models/api_error.dart';
+import 'package:mobile/services/auth_service.dart';
 
-class CreatMemberPage extends StatelessWidget {
-  const CreatMemberPage({super.key});
+class CreatMemberPage extends StatefulWidget {
+  const CreatMemberPage({super.key, required this.authService});
+
+  final AuthService authService;
+
+  @override
+  State<CreatMemberPage> createState() => _CreatMemberPageState();
+}
+
+class _CreatMemberPageState extends State<CreatMemberPage> {
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+  bool _isCreating = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _createAccount() async {
+    final name = _nameController.text.trim();
+    final phone = _phoneController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final confirmation = _confirmPasswordController.text;
+
+    if (name.isEmpty || phone.isEmpty || password.isEmpty) {
+      _showMessage('Enter Your Phone ,Name and password');
+      return;
+    }
+
+    if (password != confirmation) {
+      _showMessage('The Tow password dont Match');
+      return;
+    }
+
+    setState(() => _isCreating = true);
+
+    try {
+      await widget.authService.register(
+        name: name,
+        phone: phone,
+        password: password,
+        emailAddress: email.isEmpty ? null : email,
+        locale: 'ar',
+      );
+
+      if (!mounted) return;
+
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const HomePage()),
+        (route) => false,
+      );
+    } on ApiError catch (error) {
+      if (mounted) _showMessage(error.message);
+    } catch (error) {
+      debugPrint('Registration failed: $error');
+      if (mounted) _showMessage('Registration failed');
+    } finally {
+      if (mounted) {
+        setState(() => _isCreating = false);
+      }
+    }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +158,7 @@ class CreatMemberPage extends StatelessWidget {
                           children: [
                             const SizedBox(height: 10),
                             TextField(
+                              controller: _nameController,
                               style: const TextStyle(
                                 color: AppColors.lightText,
                               ),
@@ -91,6 +171,8 @@ class CreatMemberPage extends StatelessWidget {
                             const SizedBox(height: 10),
 
                             TextField(
+                              controller: _phoneController,
+                              keyboardType: TextInputType.phone,
                               style: const TextStyle(
                                 color: AppColors.lightText,
                               ),
@@ -103,6 +185,7 @@ class CreatMemberPage extends StatelessWidget {
                             const SizedBox(height: 10),
 
                             TextField(
+                              controller: _emailController,
                               style: const TextStyle(
                                 color: AppColors.lightText,
                               ),
@@ -116,6 +199,7 @@ class CreatMemberPage extends StatelessWidget {
                             const SizedBox(height: 10),
 
                             TextField(
+                              controller: _passwordController,
                               style: const TextStyle(
                                 color: AppColors.lightText,
                               ),
@@ -129,6 +213,7 @@ class CreatMemberPage extends StatelessWidget {
                             const SizedBox(height: 10),
 
                             TextField(
+                              controller: _confirmPasswordController,
                               style: const TextStyle(
                                 color: AppColors.lightText,
                               ),
@@ -145,10 +230,8 @@ class CreatMemberPage extends StatelessWidget {
                               height: 48,
                               child: PrimaryButton(
                                 label: 'Create Account',
-                                onPressed: () {
-                                  // TODO: Create Member
-                                  // home pageبتودي ع نفس الصفحة الاساسية
-                                },
+                                onPressed: _createAccount,
+                                isLoading: _isCreating,
                               ),
                             ),
                           ],
