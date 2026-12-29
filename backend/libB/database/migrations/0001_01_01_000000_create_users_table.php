@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('password');
             $table->enum('role', ['borrower', 'admin'])->default('borrower');
             $table->string('borrower_home_address')->nullable();
-            // $table->string('payment_info')->nullable();
+            $table->string('payment_info')->nullable();
             $table->string('locale', 5)->default('en');
             $table->rememberToken();
             $table->timestamps();
