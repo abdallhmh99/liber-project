@@ -32,9 +32,13 @@ class BorrowOrder {
       paymentInfo: json['payment_info'],
       status: json['status'],
       paymentStatus: json['payment_status'],
-      createdAt: json['created_at'],
-      updatedAt: null,
-      items: json['items'],
+      createdAt: DateTime.parse(json['created_at']),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at']),
+      items: (json['items'] as List)
+          .map((item) => BorrowOrderItem.fromJson(item as Map<String, dynamic>))
+          .toList(),
     );
   }
 
