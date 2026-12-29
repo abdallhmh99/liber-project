@@ -1,0 +1,11 @@
+{
+  "id": 101,
+  "name": "مستعير تجريبي",
+  "phone": "0900000000",
+  "role": "borrower",
+  "locale": "ar",
+  "borrower_home_address": "المكتبة التجريبية، نقطة الاستلام 1",
+  "payment_info": "دفع عند التسليم",
+  "created_at": "2026-10-25T08:00:00Z",
+  "updated_at": "2026-12-17T08:00:00Z"
+}
