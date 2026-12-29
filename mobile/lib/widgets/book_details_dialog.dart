@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:mobile/models/book.dart';
 import 'package:mobile/theme/app_theme.dart';
@@ -45,6 +46,22 @@ class _BookDetailsDialogState extends State<BookDetailsDialog> {
   Widget build(BuildContext context) {
     final book = widget.book;
     final screenSize = MediaQuery.sizeOf(context);
+
+    // Read book information using the original team models.
+    final translation =
+    _isArabic ? null : book.translations['en'];
+
+    final bookTitle = translation?.title ?? book.title;
+    final bookAuthor = translation?.author ?? book.author;
+    final bookDescription =
+        translation?.description ?? book.description;
+    final bookCover = translation?.coverUrl ?? book.coverUrl;
+
+    final coverPath = 'lib/assets/catalog/$bookCover';
+
+    final categoryName = _isArabic
+        ? book.category.nameAr
+        : book.category.nameEn;
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -158,7 +175,7 @@ class _BookDetailsDialogState extends State<BookDetailsDialog> {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(6),
                                   child: Image.asset(
-                                    book.coverUrlFor(_languageCode),
+                                    coverPath,
                                     fit: BoxFit.cover,
                                     errorBuilder: (
                                         context,
@@ -183,7 +200,7 @@ class _BookDetailsDialogState extends State<BookDetailsDialog> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    book.titleFor(_languageCode),
+                                    bookTitle,
                                     softWrap: true,
                                     style: const TextStyle(
                                       color: AppColors.goldLight,
@@ -197,8 +214,8 @@ class _BookDetailsDialogState extends State<BookDetailsDialog> {
 
                                   Text(
                                     _isArabic
-                                        ? 'تأليف: ${book.authorFor(_languageCode)}'
-                                        : 'By ${book.authorFor(_languageCode)}',
+                                        ? 'تأليف: $bookAuthor'
+                                        : 'By $bookAuthor',
                                     softWrap: true,
                                     style: const TextStyle(
                                       color: AppColors.lightText,
@@ -212,12 +229,12 @@ class _BookDetailsDialogState extends State<BookDetailsDialog> {
                                   _detailItem(
                                     Icons.category_outlined,
                                     _text('Category', 'التصنيف'),
-                                    book.categoryFor(_languageCode),
+                                    categoryName,
                                   ),
                                   _detailItem(
                                     Icons.calendar_month_outlined,
                                     _text('Published', 'سنة النشر'),
-                                    book.publicationYear,
+                                    book.originalPublicationYear,
                                   ),
                                   _detailItem(
                                     Icons.sell_outlined,
@@ -290,7 +307,7 @@ class _BookDetailsDialogState extends State<BookDetailsDialog> {
                             ),
                           ),
                           child: Text(
-                            book.descriptionFor(_languageCode),
+                            bookDescription,
                             textAlign: TextAlign.justify,
                             style: const TextStyle(
                               color: AppColors.lightText,

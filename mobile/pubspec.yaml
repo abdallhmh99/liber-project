@@ -60,6 +60,8 @@ flutter:
   assets:
     - lib/assets/images/
     - lib/assets/images/books/
+    - lib/assets/catalog/
+    - lib/assets/catalog/covers/
     - catalog/books.json
     - catalog/categories.json
     - catalog/covers/

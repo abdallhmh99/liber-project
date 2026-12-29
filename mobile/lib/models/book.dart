@@ -1,132 +1,59 @@
-import 'dart:convert';
-import 'package:flutter/services.dart';
+import 'package:mobile/models/category.dart';
+import 'package:mobile/models/book_translation.dart';
 
 class Book {
-  final int id;
-
-  // Arabic and English book information
-  final String titleAr;
-  final String titleEn;
-  final String authorAr;
-  final String authorEn;
-  final String descriptionAr;
-  final String descriptionEn;
-
-  // Category information
-  final int categoryId;
-  final String categoryAr;
-  final String categoryEn;
-
-  // Other book information
-  final String publicationYear;
-  final int quantity;
-  final String price;
-  final bool isFavorite;
-
-  // Arabic and English cover paths
-  final String coverUrlAr;
-  final String coverUrlEn;
-  final String thumbnailUrlAr;
-  final String thumbnailUrlEn;
-
   const Book({
     required this.id,
-    required this.titleAr,
-    required this.titleEn,
-    required this.authorAr,
-    required this.authorEn,
-    required this.descriptionAr,
-    required this.descriptionEn,
-    required this.categoryId,
-    required this.categoryAr,
-    required this.categoryEn,
-    required this.publicationYear,
+    required this.title,
+    required this.author,
+    required this.coverUrl,
+    required this.description,
+    required this.thumbnailUrl,
+    required this.originalPublicationYear,
     required this.quantity,
     required this.price,
+    required this.borrowCount,
     required this.isFavorite,
-    required this.coverUrlAr,
-    required this.coverUrlEn,
-    required this.thumbnailUrlAr,
-    required this.thumbnailUrlEn,
+    required this.category,
+    required this.translations,
   });
 
-  // Keep the old properties temporarily compatible.
-  String get title => titleEn;
-  String get author => authorEn;
-  String get description => descriptionEn;
-  String get category => categoryEn;
-  String get coverUrl => coverUrlEn;
-  String get thumbnailUrl => thumbnailUrlEn;
-
-  // Return information according to the selected language.
-  String titleFor(String languageCode) =>
-      languageCode == 'ar' ? titleAr : titleEn;
-
-  String authorFor(String languageCode) =>
-      languageCode == 'ar' ? authorAr : authorEn;
-
-  String descriptionFor(String languageCode) =>
-      languageCode == 'ar' ? descriptionAr : descriptionEn;
-
-  String categoryFor(String languageCode) =>
-      languageCode == 'ar' ? categoryAr : categoryEn;
-
-  String coverUrlFor(String languageCode) =>
-      languageCode == 'ar' ? coverUrlAr : coverUrlEn;
-
-  String thumbnailUrlFor(String languageCode) =>
-      languageCode == 'ar' ? thumbnailUrlAr : thumbnailUrlEn;
+  final int id;
+  final String title;
+  final String author;
+  final String coverUrl;
+  final String description;
+  final String thumbnailUrl;
+  final String originalPublicationYear;
+  final int quantity;
+  final String price;
+  final int borrowCount;
+  final bool isFavorite;
+  final Category category;
+  final Map<String, BookTranslation> translations;
 
   factory Book.fromJson(Map<String, dynamic> json) {
-    final english =
-    json['translations']['en'] as Map<String, dynamic>;
-
-    final categoryData =
-    json['category'] as Map<String, dynamic>;
+    final translations = json['translations'] as Map<String, dynamic>;
 
     return Book(
-      id: json['id'] as int,
-
-      titleAr: json['title'] as String,
-      titleEn: english['title'] as String,
-
-      authorAr: json['author'] as String,
-      authorEn: english['author'] as String,
-
-      descriptionAr: json['description'] as String,
-      descriptionEn: english['description'] as String,
-
-      categoryId: categoryData['id'] as int,
-      categoryAr: categoryData['name_ar'] as String,
-      categoryEn: categoryData['name_en'] as String,
-
-      publicationYear:
-      json['original_publication_year'].toString(),
-
-      quantity: json['quantity'] as int,
-      price: json['price'].toString(),
-
-      isFavorite: json['is_favorite'] as bool? ?? false,
-
-      coverUrlAr: 'catalog/${json['cover_url']}',
-      coverUrlEn: 'catalog/${english['cover_url']}',
-
-      thumbnailUrlAr: 'catalog/${json['thumbnail_url']}',
-      thumbnailUrlEn: 'catalog/${english['thumbnail_url']}',
+      id: json['id'],
+      title: json['title'],
+      author: json['author'],
+      coverUrl: json['cover_url'],
+      description: json['description'],
+      thumbnailUrl: json['thumbnail_url'],
+      originalPublicationYear: json['original_publication_year'],
+      quantity: json['quantity'],
+      price: json['price'] as String,
+      borrowCount: json['borrow_count'],
+      isFavorite: json['is_favorite'],
+      category: Category.fromJson(json['category']),
+      translations: translations.map((language, data) {
+        return MapEntry(
+          language,
+          BookTranslation.fromJson(data as Map<String, dynamic>),
+        );
+      }),
     );
-  }
-
-  static Future<List<Book>> loadBooks() async {
-    final jsonString = await rootBundle.loadString(
-      'catalog/books.json',
-    );
-
-    final List<dynamic> data = jsonDecode(jsonString);
-
-    return data
-        .map((item) => Book.fromJson(
-      item as Map<String, dynamic>,
-    ))
-        .toList();
   }
 }

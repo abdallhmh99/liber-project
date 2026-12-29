@@ -8,6 +8,8 @@ import 'package:mobile/widgets/ornamented_title.dart';
 import 'package:mobile/widgets/vintage_search_bar.dart';
 import 'package:mobile/models/book.dart';
 import 'package:mobile/models/category.dart';
+import 'package:mobile/services/book_service.dart';
+import 'package:mobile/services/category_service.dart';
 import 'package:mobile/widgets/book_details_dialog.dart';
 
 class BooksCollectionPage extends StatefulWidget {
@@ -58,10 +60,11 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
     _loadBooks();
   }
 
+  // Load books and categories using the original project services.
   Future<void> _loadBooks() async {
     try {
-      final books = await Book.loadBooks();
-      final categories = await Category.loadCategories();
+      final books = await BookService().fetchBooks();
+      final categories = await CategoryService().fetchCategories();
 
       if (!mounted) return;
 
@@ -81,19 +84,54 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
     }
   }
 
+  // Get the localized book title.
+  String _bookTitle(Book book) {
+    if (_isArabic) return book.title;
+    return book.translations['en']?.title ?? book.title;
+  }
+
+  // Get the localized book author.
+  String _bookAuthor(Book book) {
+    if (_isArabic) return book.author;
+    return book.translations['en']?.author ?? book.author;
+  }
+
+  // Get the localized thumbnail path.
+  String _bookThumbnail(Book book) {
+    final relativePath = _isArabic
+        ? book.thumbnailUrl
+        : (book.translations['en']?.thumbnailUrl ??
+        book.thumbnailUrl);
+
+    return _assetPath(relativePath);
+  }
+
+  String _assetPath(String relativePath) {
+    if (relativePath.startsWith('lib/assets/')) {
+      return relativePath;
+    }
+
+    return 'lib/assets/catalog/$relativePath';
+  }
+
+  // Get the localized category name.
+  String _categoryName(Category category) {
+    return _isArabic ? category.nameAr : category.nameEn;
+  }
+
   List<Book> get filteredBooks {
     final query = _searchQuery.toLowerCase();
 
     return _books.where((book) {
-      final title = book.titleFor(_languageCode).toLowerCase();
-      final author = book.authorFor(_languageCode).toLowerCase();
+      final title = _bookTitle(book).toLowerCase();
+      final author = _bookAuthor(book).toLowerCase();
 
       final matchesSearch =
           title.contains(query) || author.contains(query);
 
       final matchesCategory =
           _selectedCategoryId == null ||
-              book.categoryId == _selectedCategoryId;
+              book.category.id == _selectedCategoryId;
 
       return matchesSearch && matchesCategory;
     }).toList();
@@ -153,8 +191,7 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
                 ),
 
                 ..._categories.map((category) {
-                  final categoryName =
-                  category.nameFor(_languageCode);
+                  final categoryName = _categoryName(category);
 
                   return ListTile(
                     title: Text(
@@ -198,8 +235,6 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
         MediaQuery.of(context).viewInsets.bottom;
 
     final isKeyboardOpen = keyboardHeight > 0;
-
-    debugPrint('Keyboard height: $keyboardHeight');
 
     return Scaffold(
       body: Directionality(
@@ -382,10 +417,9 @@ class _BooksCollectionPageState extends State<BooksCollectionPage> {
                       final book = filteredBooks[index];
 
                       return BookCard(
-                        title: book.titleFor(_languageCode),
-                        author: book.authorFor(_languageCode),
-                        thumbnailUrl:
-                        book.thumbnailUrlFor(_languageCode),
+                        title: _bookTitle(book),
+                        author: _bookAuthor(book),
+                        thumbnailUrl: _bookThumbnail(book),
                         detailsButtonText: _isArabic
                             ? 'عرض التفاصيل'
                             : 'View Details',
