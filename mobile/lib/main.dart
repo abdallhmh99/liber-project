@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       builder: (context, child) => AppBackground(child: child!),
-      home: const HomePage(),
+      home: const LoginPage(),
     );
   }
 }

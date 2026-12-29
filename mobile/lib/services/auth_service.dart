@@ -24,6 +24,7 @@ class AuthService {
     required String name,
     required String phone,
     required String password,
+    String emailAddress, //لازم نضيفو بعدين 
     String locale = 'en',
     String? borrowerHomeAddress,
     String? paymentInfo,
@@ -71,6 +72,7 @@ class AuthService {
       locale: locale,
       borrowerHomeAddress: borrowerHomeAddress,
       paymentInfo: paymentInfo,
+      emailAddress:emailAddress,
       createdAt: DateTime.now(),
     );
     _users[phone] = user;

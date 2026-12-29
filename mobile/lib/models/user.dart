@@ -8,12 +8,15 @@ class User {
     this.borrowerHomeAddress,
     this.paymentInfo,
     required this.createdAt,
+    required this.emailAddress,
     this.updatedAt,
+
   });
 
   final int id;
   final String name;
   final String phone;
+  final String? emailAddress;
   final String role;
   final String? locale;
   final String? borrowerHomeAddress;
@@ -21,11 +24,13 @@ class User {
   final DateTime createdAt;
   final DateTime? updatedAt;
 
+
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['id'],
       name: json['name'],
       phone: json['phone'],
+      emailAddress: json['email_address'] as String?,
       role: json['role'],
       locale: json['locale'],
       borrowerHomeAddress: json['borrower_home_address'],
@@ -42,6 +47,7 @@ class User {
       'id': id,
       'name': name,
       'phone': phone,
+      'email_address': emailAddress,
       'role': role,
       'locale': locale,
       'borrower_home_address': borrowerHomeAddress,
