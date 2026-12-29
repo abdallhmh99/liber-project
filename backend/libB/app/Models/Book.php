@@ -28,7 +28,13 @@ class Book extends Model
             'quantity'  => 'integer',
         ];
     }
+     
+    protected $appends = ['cover_url'];
 
+public function getCoverUrlAttribute(): ?string
+{
+    return $this->cover_image ? asset('storage/'.$this->cover_image) : null;
+}
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);

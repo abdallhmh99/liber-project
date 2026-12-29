@@ -66,4 +66,27 @@ public function viewBooks(Request $request)
 
         return response()->json($query->latest()->get());
     }
+public function searchBooks(Request $request)
+{
+    $data = $request->validate([
+        'search' => 'required|string|max:255',
+        'category_id' => 'nullable|exists:categories,id',
+    ]);
+
+    $query = Book::with('category');
+
+    if (!empty($data['category_id'])) {
+        $query->where('category_id', $data['category_id']);
+    }
+
+    $query->where('title', 'LIKE', '%' . $data['search'] . '%');
+
+    return response()->json($query->get());
+}
+public function show(int $id)
+{
+    $book = Book::with('category')->findOrFail($id);
+
+    return response()->json($book);
+}
 }

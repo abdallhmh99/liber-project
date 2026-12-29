@@ -12,3 +12,5 @@ Route::post('/books', [BookController::class, 'store']);
     // ->middleware(['auth:sanctum', 'admin']);
 Route::get('/books', [BookController::class, 'viewBooks']);
 Route::post('/categories', [CategoryController::class, 'store']); // ->middleware(['auth:sanctum', 'admin']);
+Route::get('/books/search', [BookController::class, 'searchBooks']);
+Route::get('/books/{id}', [BookController::class, 'show']);
