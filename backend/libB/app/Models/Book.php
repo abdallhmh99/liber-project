@@ -18,6 +18,7 @@ class Book extends Model
         'quantity',
         'price',
         'description',
+        'cover_image',
     ];
 
     protected function casts(): array
@@ -33,8 +34,8 @@ class Book extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function orderItems(): HasMany
+   /* public function orderItems(): HasMany
     {
         return $this->hasMany(BorrowOrderItem::class);
-    }
+    }*/
 }

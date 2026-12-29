@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedInteger('quantity')->default(0);
             $table->decimal('price', 10, 2);
             $table->text('description')->nullable();
+            $table->string('cover_image')->nullable();
             $table->timestamps();
         });
     }
