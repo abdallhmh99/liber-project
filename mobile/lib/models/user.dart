@@ -8,9 +8,8 @@ class User {
     this.borrowerHomeAddress,
     this.paymentInfo,
     required this.createdAt,
-    required this.emailAddress,
+    this.emailAddress,
     this.updatedAt,
-
   });
 
   final int id;
@@ -23,7 +22,6 @@ class User {
   final String? paymentInfo;
   final DateTime createdAt;
   final DateTime? updatedAt;
-
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(

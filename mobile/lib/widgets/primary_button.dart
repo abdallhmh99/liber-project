@@ -75,7 +75,12 @@ class PrimaryButton extends StatelessWidget {
                         children: [
                           const _Star(),
                           const SizedBox(width: 12),
-                          Text(label, style: textStyle),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(label, style: textStyle),
+                            ),
+                          ),
                           const SizedBox(width: 12),
                           const _Star(),
                         ],

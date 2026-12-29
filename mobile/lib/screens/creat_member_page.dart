@@ -33,229 +33,218 @@ class _CreatMemberPageState extends State<CreatMemberPage> {
     _confirmPasswordController.dispose();
     super.dispose();
   }
+
   Future<void> _createAccount() async {
-  final name = _nameController.text.trim();
-  final phone = _phoneController.text.trim();
-  final email = _emailController.text.trim();
-  final password = _passwordController.text;
-  final confirmation = _confirmPasswordController.text;
+    final name = _nameController.text.trim();
+    final phone = _phoneController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final confirmation = _confirmPasswordController.text;
 
-  if (name.isEmpty || phone.isEmpty || password.isEmpty) {
-    _showMessage('Enter Your Phone ,Name and password');
-    return;
-  }
+    if (name.isEmpty || phone.isEmpty || password.isEmpty) {
+      _showMessage('Enter Your Phone ,Name and password');
+      return;
+    }
 
+    if (password != confirmation) {
+      _showMessage('The Tow password dont Match');
+      return;
+    }
 
-  if (password != confirmation) {
-    _showMessage('The Tow password dont Match');
-    return;
-  }
+    setState(() => _isCreating = true);
 
-  setState(() => _isCreating = true);
+    try {
+      await widget.authService.register(
+        name: name,
+        phone: phone,
+        password: password,
+        emailAddress: email.isEmpty ? null : email,
+        locale: 'ar',
+      );
 
-  try {
-    await widget.authService.register(
-      DateTime.now().microsecondsSinceEpoch,
-      name,
-      phone,
-      'borrower',
-      'ar',
-      '',
-      '',
-      email,
-    );
+      if (!mounted) return;
 
-    if (!mounted) return;
-
-    Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const HomePage()),
-      (route) => false,
-    );
-  } on ApiError catch (error) {
-    if (mounted) _showMessage(error.message);
-  } catch (error) {
-    debugPrint('Registration failed: $error');
-    if (mounted) _showMessage('Registration failed');
-  } finally {
-    if (mounted) {
-      setState(() => _isCreating = false);
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const HomePage()),
+        (route) => false,
+      );
+    } on ApiError catch (error) {
+      if (mounted) _showMessage(error.message);
+    } catch (error) {
+      debugPrint('Registration failed: $error');
+      if (mounted) _showMessage('Registration failed');
+    } finally {
+      if (mounted) {
+        setState(() => _isCreating = false);
+      }
     }
   }
-}
 
-void _showMessage(String message) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message)));
-}
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-  backgroundColor: Colors.transparent,
-  elevation: 0,
-  leading: IconButton(
-    icon: const Icon(
-      Icons.arrow_back,
-      color: AppColors.gold,
-    ),
-    onPressed: () {
-      Navigator.pop(context);
-    },
-  ),
-),
-body: AppBackground(
-child :SafeArea(
-  child:SingleChildScrollView(
-    keyboardDismissBehavior: 
-    ScrollViewKeyboardDismissBehavior.onDrag,
-child: Center(
- child: Column(
-  mainAxisSize: MainAxisSize.min,
-children: [
-const SizedBox(height: 20),
-
-const Text(
-  'CREATE YOUR',
-  style: TextStyle(
-    color: AppColors.gold,
-    fontSize: 23,
-    fontWeight: FontWeight.bold,
-    letterSpacing: 2,
-  ),
-),
-
-const Text(
-  'LIBRARY CARD',
-  style: TextStyle(
-    color: AppColors.gold,
-    fontSize: 26,
-    fontWeight: FontWeight.bold,
-    letterSpacing: 3,
-  ),
-),
-
-const SizedBox(height: 20),
-
-OrnamentedTitle(
-  title:'Your next chapter begins here',
-  color: AppColors.goldLight,
-  style: TextStyle(
-    color: AppColors.goldGlow,
-    fontSize: 15,
-    fontWeight: FontWeight.bold,
-   
-  ),
-),
-Stack(
-  alignment: Alignment.center,
-  children: [
-    Image.asset(
-      'lib/assets/images/login_window.png',
-      width: 350,
-      height: 550,
-      fit: BoxFit.fill,
-    ),
-
-   Positioned(
-  top: 65,
-  left: 35,
-  right: 35,
-  child: Column(
-    children: [
-      const SizedBox(height: 10),
-      TextField(
-        controller: _nameController,
-        style: const TextStyle(
-        color: AppColors.lightText,
-      ),
-        decoration: InputDecoration(
-          labelText: 'Full Name',
-          labelStyle: TextStyle(color: AppColors.gold),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.gold),
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
       ),
+      body: AppBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 20),
 
-      const SizedBox(height: 10),
+                  const Text(
+                    'CREATE YOUR',
+                    style: TextStyle(
+                      color: AppColors.gold,
+                      fontSize: 23,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 2,
+                    ),
+                  ),
 
-      TextField(
-        controller: _phoneController,
-        keyboardType: TextInputType.phone,
-        style: const TextStyle(
-        color: AppColors.lightText,
-      ),
-        decoration: InputDecoration(
-          labelText: 'Phone Number',
-          labelStyle: TextStyle(color: AppColors.gold),
+                  const Text(
+                    'LIBRARY CARD',
+                    style: TextStyle(
+                      color: AppColors.gold,
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 3,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  OrnamentedTitle(
+                    title: 'Your next chapter begins here',
+                    color: AppColors.goldLight,
+                    style: TextStyle(
+                      color: AppColors.goldGlow,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Image.asset(
+                        'lib/assets/images/login_window.png',
+                        width: 350,
+                        height: 550,
+                        fit: BoxFit.fill,
+                      ),
+
+                      Positioned(
+                        top: 65,
+                        left: 35,
+                        right: 35,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 10),
+                            TextField(
+                              controller: _nameController,
+                              style: const TextStyle(
+                                color: AppColors.lightText,
+                              ),
+                              decoration: InputDecoration(
+                                labelText: 'Full Name',
+                                labelStyle: TextStyle(color: AppColors.gold),
+                              ),
+                            ),
+
+                            const SizedBox(height: 10),
+
+                            TextField(
+                              controller: _phoneController,
+                              keyboardType: TextInputType.phone,
+                              style: const TextStyle(
+                                color: AppColors.lightText,
+                              ),
+                              decoration: InputDecoration(
+                                labelText: 'Phone Number',
+                                labelStyle: TextStyle(color: AppColors.gold),
+                              ),
+                            ),
+
+                            const SizedBox(height: 10),
+
+                            TextField(
+                              controller: _emailController,
+                              style: const TextStyle(
+                                color: AppColors.lightText,
+                              ),
+                              keyboardType: TextInputType.emailAddress,
+                              decoration: InputDecoration(
+                                labelText: 'Email',
+                                labelStyle: TextStyle(color: AppColors.gold),
+                              ),
+                            ),
+
+                            const SizedBox(height: 10),
+
+                            TextField(
+                              controller: _passwordController,
+                              style: const TextStyle(
+                                color: AppColors.lightText,
+                              ),
+                              obscureText: true,
+                              decoration: InputDecoration(
+                                labelText: 'Password',
+                                labelStyle: TextStyle(color: AppColors.gold),
+                              ),
+                            ),
+
+                            const SizedBox(height: 10),
+
+                            TextField(
+                              controller: _confirmPasswordController,
+                              style: const TextStyle(
+                                color: AppColors.lightText,
+                              ),
+                              obscureText: true,
+                              decoration: InputDecoration(
+                                labelText: 'Confirm Password',
+                                labelStyle: TextStyle(color: AppColors.gold),
+                              ),
+                            ),
+                            const SizedBox(height: 15),
+
+                            SizedBox(
+                              width: 220,
+                              height: 48,
+                              child: PrimaryButton(
+                                label: 'Create Account',
+                                onPressed: _createAccount,
+                                isLoading: _isCreating,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
-
-      const SizedBox(height: 10),
-
-      TextField(
-        controller: _emailController,
-        style: const TextStyle(
-        color: AppColors.lightText,
-      ),
-        keyboardType: TextInputType.emailAddress,
-        decoration: InputDecoration(
-          labelText: 'Email',
-          labelStyle: TextStyle(color: AppColors.gold),
-        ),
-      ),
-
-      const SizedBox(height: 10),
-
-      TextField(
-        controller: _passwordController,
-        style: const TextStyle(
-        color: AppColors.lightText,
-      ),
-        obscureText: true,
-        decoration: InputDecoration(
-          labelText: 'Password',
-          labelStyle: TextStyle(color: AppColors.gold),
-        ),
-      ),
-
-      const SizedBox(height: 10),
-
-      TextField(
-        controller: _confirmPasswordController,
-        style: const TextStyle(
-        color: AppColors.lightText,
-      ),
-        obscureText: true,
-        decoration: InputDecoration(
-          labelText: 'Confirm Password',
-          labelStyle: TextStyle(color: AppColors.gold),
-        ),
-      ),
-      const SizedBox(height: 15),
-
-SizedBox(
-  width: 220,
-  height: 48,
-  child: PrimaryButton(
-    label: 'Create Account',
-   onPressed: _createAccount,
-isLoading: _isCreating,
-  ),
-),
-    ],
-  ),
-),
-  ],
-),
-
-],
-),
-
-),
-),
-),
-),
-);
-
+    );
   }
 }
