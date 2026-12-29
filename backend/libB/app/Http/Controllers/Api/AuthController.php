@@ -18,8 +18,8 @@ class AuthController extends Controller
             'password'             => ['required', 'string', 'min:6'],
             'role'                 => ['sometimes', 'in:borrower,admin'],
             'borrower_home_address'=> ['nullable', 'string', 'max:255'],
-            // 'payment_info'         => ['nullable', 'string', 'max:255'],
-            // 'locale'                 => ['sometimes', 'in:en,ar'],
+            'payment_info'         => ['nullable', 'string', 'max:255'],
+            'locale'                 => ['sometimes', 'in:en,ar'],
         ]);
 
         $user = User::create([
@@ -28,8 +28,8 @@ class AuthController extends Controller
             'password'              => $validated['password'],
             'role'                  => $validated['role'] ?? 'borrower',
             'borrower_home_address' => $validated['borrower_home_address'] ?? null,
-            // 'payment_info'          => $validated['payment_info'] ?? null,
-            // 'locale'                  => $validated['locale'] ?? 'en',
+            'payment_info'          => $validated['payment_info'] ?? null,
+            'locale'                  => $validated['locale'] ?? 'en',
         ]);
 
         $token = $user->createToken('mobile_app')->plainTextToken;
