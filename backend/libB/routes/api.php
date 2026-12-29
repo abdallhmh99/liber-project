@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::get('/my-orders', [BorrowOrderController::class, 'myOrders']);
-    Route::post('/borrow-orders', [BorrowOrderController::class, 'store']);
+    Route::get('/my-orders/{id}', [BorrowOrderController::class, 'mySpecificOrder']);
+    Route::post('/borrow-orders', [BorrowOrderController::class, 'borrow']);
     Route::patch('/borrow-orders/{id}/status', [BorrowOrderController::class, 'updateStatus']);
 });
