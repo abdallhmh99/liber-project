@@ -7,6 +7,7 @@ import 'package:mobile/theme/title_design.dart';
 import 'package:mobile/screens/creat_member_page.dart';
 import 'package:mobile/models/api_error.dart';
 import 'package:mobile/services/auth_service.dart';
+import 'package:mobile/screens/forgot_password_page.dart';
 class LoginPage extends StatefulWidget{
    const LoginPage({super.key});
 
@@ -218,7 +219,12 @@ Positioned(
 const SizedBox(width:6),
 TextButton(
   onPressed: () {
-    // TODO: Forget Password
+    Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => const ForgotPasswordPage(),
+  ),
+);
   },
   child: const Text(
     'Forget Password?',
