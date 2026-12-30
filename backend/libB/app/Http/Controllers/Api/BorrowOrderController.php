@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\BorrowOrder;
 use App\Models\User;
+use App\Notifications\NewBorrowOrderNotification;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -23,6 +25,17 @@ class BorrowOrderController extends Controller
             'orders' => $orders
         ]);
     }
+    public function mySpecificOrder(Request $request, int $id)
+    {
+        $orders = BorrowOrder::with(['items.book'])
+            ->where('user_id', $request->user()->id)
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'orders' => $orders->where('id', $id)->firstOrFail()
+        ]);
+    }
 
     public function borrow(Request $request)
     {
@@ -35,10 +48,22 @@ class BorrowOrderController extends Controller
             'items.*.book_id'     => ['required', 'exists:books,id'],
             'items.*.quantity'    => ['sometimes', 'integer', 'min:1'],
             'items.*.return_date' => ['required', 'date', 'after:today'],
+            'cover'               => ['nullable', 'image', 'webp', 'max:2048'],
         ]);
 
         $borrowerHomeAddress = $validated['borrower_home_address'] ?? $user->borrower_home_address;
-        $paymentInfo = $validated['payment_info'] ?? $user->payment_info;
+        $paymentInfo = $validated['payment_info'];
+        $coverPath = null;
+
+        if($request->hasFile('cover'))
+        {
+            $coverPath = $request->file('cover')->store('books/covers', 'public');
+        }
+
+        $book = Book::create([
+            ...$validated,
+            'cover' => $coverPath,
+        ]);
 
         if (!$borrowerHomeAddress && !$paymentInfo)
         {
@@ -63,12 +88,12 @@ class BorrowOrderController extends Controller
         $order = DB::transaction(function () use ($user, $validated, $borrowerHomeAddress, $paymentInfo)
         {
             $order = BorrowOrder::create([
-                'user_id'        => $user->id,
-                'borrower_home_address'       => $borrowerHomeAddress,
-                'payment_info'   => $paymentInfo,
-                'status'         => 'preparing',
-                'payment_status' => 'unpaid',
-                'stock_deducted' => false,
+                'user_id'                   => $user->id,
+                'borrower_home_address'     => $borrowerHomeAddress,
+                'payment_info'              => $paymentInfo,
+                'status'                    => 'preparing',
+                'payment_status'            => 'unpaid',
+                'stock_deducted'            => false,
             ]);
 
             foreach ($validated['items'] as $item)
@@ -92,6 +117,10 @@ class BorrowOrderController extends Controller
             return $order->load('items.book');
         });
 
+        $order->load('user');
+        $admin = User::where('role', 'admin')->get();
+        Notification::send($admin, new NewBorrowOrderNotification($order));
+
         return response()->json([
             'message' => 'borrow order created successfully',
             'order' => $order
@@ -101,11 +130,11 @@ class BorrowOrderController extends Controller
     public function statusUpdate(Request $request, int $id)
     {
         $validated = $request->validate([
-            'status' => ['required', 'in:preparing,shipping,recieved']
+            'status' => ['required', 'in:preparing,shipped,recieved'],
         ]);
 
         $order = BorrowOrder::with('items.book')->findOrFail($id);
-        $user = $request->user();
+        $user  = $request->user();
 
         if ($user->role !== 'admin' && $order->user_id !== $user->id) {
             return response()->json([
