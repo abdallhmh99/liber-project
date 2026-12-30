@@ -13,11 +13,15 @@ class Book extends Model
 
     protected $fillable = [
         'category_id',
-        'title',
+        'cover_image',
+        'title_en',
+        'title_ar',
+        // 'title',
         'author',
         'quantity',
         'price',
         'description',
+        'cover_image',
     ];
 
     protected function casts(): array
@@ -27,7 +31,13 @@ class Book extends Model
             'quantity'  => 'integer',
         ];
     }
+     
+    protected $appends = ['cover_url'];
 
+public function getCoverUrlAttribute(): ?string
+{
+    return $this->cover_image ? asset('storage/'.$this->cover_image) : null;
+}
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
