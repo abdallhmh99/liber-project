@@ -3,7 +3,6 @@ import 'package:mobile/models/borrow_order.dart';
 import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/theme/title_design.dart';
 import 'package:mobile/widgets/request_card.dart';
-import 'package:mobile/widgets/request_preview.dart';
 
 class MyRequestsSection extends StatefulWidget {
   const MyRequestsSection({super.key, required this.loadOrders});
@@ -135,18 +134,6 @@ class _MyRequestsSectionState extends State<MyRequestsSection> {
                 order: orders.first,
                 onTap: () => _showRequests('Request details', [orders.first]),
               ),
-            TextButton.icon(
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                useSafeArea: true,
-                isScrollControlled: true,
-                showDragHandle: true,
-                backgroundColor: AppColors.card,
-                builder: (_) => const RequestPreview(),
-              ),
-              icon: const Icon(Icons.visibility_outlined),
-              label: const Text('Preview details'),
-            ),
           ],
         );
       },

@@ -7,7 +7,6 @@ import 'package:mobile/services/local_json.dart';
 import 'package:mobile/services/order_service.dart';
 import 'package:mobile/theme/app_theme.dart';
 import 'package:mobile/theme/title_design.dart';
-import 'package:mobile/widgets/home_header.dart';
 import 'package:mobile/widgets/my_requests_section.dart';
 import 'package:mobile/widgets/vintage_search_bar.dart';
 
@@ -49,7 +48,35 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const HomeHeader(),
+              Row(
+                children: [
+                  Image.asset(
+                    'lib/assets/images/logo.png',
+                    width: 80,
+                    height: 80,
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const Text(
+                        'DAMASCUS\nUNIVERSITY',
+                        style: TextStyle(color: AppColors.gold, fontSize: 22),
+                      ),
+                      const Text(
+                        '✦──✦ LIBRARY ✦──✦',
+                        style: TextStyle(color: AppColors.gold, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Image.asset(
+                    'lib/assets/images/user.png',
+                    width: 60,
+                    height: 60,
+                  ),
+                ],
+              ),
               const SizedBox(height: 90),
               VintageSearchBar(
                 hintText: 'search for a book or category',
