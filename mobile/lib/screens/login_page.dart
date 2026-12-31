@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/theme/app_theme.dart';
-import 'package:mobile/screens/home_page.dart';
-
+import 'package:mobile/theme/app_background.dart';
+import 'package:mobile/widgets/app_card.dart';
 import 'package:mobile/widgets/primary_button.dart';
 import 'package:mobile/theme/title_design.dart';
 import 'package:mobile/screens/creat_member_page.dart';
 import 'package:mobile/models/api_error.dart';
 import 'package:mobile/services/auth_service.dart';
+import 'package:mobile/screens/forgot_password_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -20,7 +21,7 @@ class _LoginPageState extends State<LoginPage> {
   bool rememberMe = false;
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _authService = AuthService.shared;
+  final _authService = AuthService();
   bool _isLoading = false;
 
   @override
@@ -35,20 +36,17 @@ class _LoginPageState extends State<LoginPage> {
     final password = _passwordController.text;
 
     if (phone.isEmpty || password.isEmpty) {
-      _showMessage('Enter your phone number and password');
+      _showMessage('Enter Your Number And Your Passowrd');
       return;
     }
 
     setState(() => _isLoading = true);
 
     try {
-      await _authService.login(phone, password);
+      final response = await _authService.login(phone, password);
       if (!mounted) return;
 
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const HomePage()),
-        (_) => false,
-      );
+      _showMessage('Welcom.${response.user.name}!');
     } on ApiError catch (error) {
       if (!mounted) return;
 
@@ -134,29 +132,24 @@ class _LoginPageState extends State<LoginPage> {
 
                       Positioned(
                         top: 80,
-                        left: 0,
-                        right: 0,
-                        child: Center(
-                          child: SizedBox(
-                            width: 220,
-                            height: 45,
-                            child: TextField(
-                              controller: _phoneController,
-                              keyboardType: TextInputType.phone,
-                              style: const TextStyle(
-                                color: AppColors.lightText,
+                        left: 70,
+                        child: SizedBox(
+                          width: 220,
+                          height: 45,
+                          child: TextField(
+                            controller: _phoneController,
+                            keyboardType: TextInputType.phone,
+                            style: const TextStyle(color: AppColors.lightText),
+                            decoration: InputDecoration(
+                              hintText: '  Phone Number',
+                              prefixIcon: const Icon(Icons.phone),
+                              filled: true,
+                              fillColor: AppColors.card,
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 10,
                               ),
-                              decoration: InputDecoration(
-                                hintText: '  Phone Number',
-                                prefixIcon: const Icon(Icons.phone),
-                                filled: true,
-                                fillColor: AppColors.card,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
                               ),
                             ),
                           ),
@@ -164,52 +157,47 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       Positioned(
                         top: 150,
-                        left: 0,
-                        right: 0,
-                        child: Center(
-                          child: SizedBox(
-                            width: 220,
-                            height: 45,
-                            child: TextField(
-                              controller: _passwordController,
-                              style: const TextStyle(
-                                color: AppColors.lightText,
+                        left: 70,
+                        child: SizedBox(
+                          width: 220,
+                          height: 45,
+                          child: TextField(
+                            controller: _passwordController,
+                            style: const TextStyle(color: AppColors.lightText),
+                            obscureText: !isPasswordVisible,
+                            decoration: InputDecoration(
+                              hintText: 'Password',
+                              prefixIcon: const Icon(Icons.lock_outline),
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  isPasswordVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    isPasswordVisible = !isPasswordVisible;
+                                  });
+                                },
                               ),
-                              obscureText: !isPasswordVisible,
-                              decoration: InputDecoration(
-                                hintText: 'Password',
-                                prefixIcon: const Icon(Icons.lock_outline),
-                                suffixIcon: IconButton(
-                                  icon: Icon(
-                                    isPasswordVisible
-                                        ? Icons.visibility
-                                        : Icons.visibility_off,
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-                                      isPasswordVisible = !isPasswordVisible;
-                                    });
-                                  },
-                                ),
-                                filled: true,
-                                fillColor: AppColors.card,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
+                              filled: true,
+                              fillColor: AppColors.card,
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 10,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
                               ),
                             ),
                           ),
                         ),
                       ),
+
                       Positioned(
                         top: 190,
-                        left: 35,
-                        right: 35,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
+                        left: 70,
+                        child: SizedBox(
+                          width: 240,
                           child: Row(
                             children: [
                               Checkbox(
@@ -231,7 +219,13 @@ class _LoginPageState extends State<LoginPage> {
                               const SizedBox(width: 6),
                               TextButton(
                                 onPressed: () {
-                                  // TODO: Forget Password
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const ForgotPasswordPage(),
+                                    ),
+                                  );
                                 },
                                 child: const Text(
                                   'Forget Password?',
@@ -249,71 +243,55 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       Positioned(
                         top: 240,
-                        left: 0,
-                        right: 0,
-                        child: Center(
-                          child: SizedBox(
-                            width: 220,
-                            height: 50,
-                            child: PrimaryButton(
-                              label: 'Enter Library',
-                              onPressed: _submitLogin,
-                              isLoading: _isLoading,
-                            ),
+                        left: 70,
+                        child: SizedBox(
+                          width: 220,
+                          height: 50,
+                          child: PrimaryButton(
+                            label: 'Enter Library',
+                            onPressed: _submitLogin,
+                            isLoading: _isLoading,
                           ),
                         ),
                       ),
                       Positioned(
                         top: 290,
-                        left: 35,
-                        right: 35,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text(
-                                'New Reader?',
+                        left: 90,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text(
+                              'New Reader?',
+                              style: TextStyle(
+                                color: AppColors.gold,
+                                fontSize: 13,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => CreatMemberPage(
+                                      authService: _authService,
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: const Text(
+                                'Create Library Card',
                                 style: TextStyle(
                                   color: AppColors.gold,
                                   fontSize: 13,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.gold,
                                 ),
                               ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => CreatMemberPage(
-                                        authService: _authService,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: const Text(
-                                  'Create Library Card',
-                                  style: TextStyle(
-                                    color: AppColors.gold,
-                                    fontSize: 13,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.gold,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const HomePage()),
-                  ),
-                  child: const Text(
-                    'Preview Library',
-                    style: TextStyle(color: AppColors.goldLight),
                   ),
                 ),
               ],

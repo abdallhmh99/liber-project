@@ -55,11 +55,14 @@ class _CreatMemberPageState extends State<CreatMemberPage> {
 
     try {
       await widget.authService.register(
-        name: name,
-        phone: phone,
-        password: password,
-        emailAddress: email.isEmpty ? null : email,
-        locale: 'ar',
+        DateTime.now().microsecondsSinceEpoch,
+        name,
+        phone,
+        'borrower',
+        'ar',
+        '',
+        '',
+        email,
       );
 
       if (!mounted) return;

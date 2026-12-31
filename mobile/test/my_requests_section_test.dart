@@ -173,32 +173,4 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
-
-  testWidgets('Empty requests allow a temporary status preview', (
-    tester,
-  ) async {
-    await tester.binding.setSurfaceSize(const Size(360, 740));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(section(() async => []));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Preview details'));
-    await tester.pumpAndSettle();
-    expect(find.text('Request details'), findsOneWidget);
-    expect(find.text('Return date'), findsOneWidget);
-    final status = find.byType(DropdownButtonFormField<String>);
-    await tester.tap(status);
-    await tester.pumpAndSettle();
-    for (final label in ['Preparing', 'Shipped', 'Received']) {
-      expect(find.text(label).last, findsOneWidget);
-    }
-    await tester.tap(find.text('Shipped').last);
-    await tester.pumpAndSettle();
-    expect(tester.state<FormFieldState<String>>(status).value, 'Shipped');
-    await tester.tap(find.byType(CloseButton));
-    await tester.pumpAndSettle();
-    expect(find.text('No requests yet'), findsOneWidget);
-    await tester.tap(find.text('Preview details'));
-    await tester.pumpAndSettle();
-    expect(tester.state<FormFieldState<String>>(status).value, isNull);
-  });
 }

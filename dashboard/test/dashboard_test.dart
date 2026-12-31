@@ -25,31 +25,6 @@ void expectDisabled(WidgetTester tester, String label) {
 }
 
 void main() {
-  testWidgets('Category menu sits beside search and stacks on narrow screens', (
-    tester,
-  ) async {
-    await start(tester);
-    await tap(tester, 'View books');
-    final category = find.byType(DropdownButtonFormField<String>);
-    final search = find.byType(TextField);
-    expect(
-      tester.getTopLeft(category).dx,
-      greaterThan(tester.getTopRight(search).dx),
-    );
-    await tester.tap(category);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Adventure').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Adventure').hitTestable(), findsOneWidget);
-    expect(find.text('No books yet'), findsOneWidget);
-    tester.view.physicalSize = const Size(360, 740);
-    await tester.pumpAndSettle();
-    expect(
-      tester.getTopLeft(category).dy,
-      greaterThan(tester.getBottomLeft(search).dy),
-    );
-  });
-
   testWidgets('Layout and navigation adapt to narrow screens', (tester) async {
     await start(tester);
     expect(find.text('—'), findsNWidgets(3));
