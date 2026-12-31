@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
             $table->string('title_en');
             $table->string('title_ar');
+            // $table->string('title');
             $table->string('author');
             $table->unsignedInteger('quantity')->default(0);
             $table->decimal('price', 10, 2);
