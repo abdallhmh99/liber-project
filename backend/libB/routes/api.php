@@ -14,7 +14,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/my-orders', [BorrowOrderController::class, 'myOrders']);
     Route::get('/my-orders/{id}', [BorrowOrderController::class, 'mySpecificOrder']);
     Route::post('/borrow-orders', [BorrowOrderController::class, 'borrow']);
-    Route::patch('/borrow-orders/{id}/status', [BorrowOrderController::class, 'updateStatus']);
+    Route::patch('/borrow-orders/{id}/status', [BorrowOrderController::class, 'statusUpdate']);
 
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);

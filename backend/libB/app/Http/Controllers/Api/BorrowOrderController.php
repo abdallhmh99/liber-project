@@ -8,8 +8,9 @@ use App\Models\BorrowOrder;
 use App\Models\User;
 use App\Notifications\NewBorrowOrderNotification;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\Notification;
+// use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 class BorrowOrderController extends Controller

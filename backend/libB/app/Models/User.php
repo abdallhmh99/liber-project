@@ -25,8 +25,8 @@ class User extends Authenticatable
         // 'email',
         'role',
         'borrower_home_address',
-        // 'payment_info',
-        // 'locale',
+        'payment_info',
+        'locale',
     ];
 
     /**
