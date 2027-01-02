@@ -1,0 +1,114 @@
+{
+  "wrong_password": {
+    "http_status": 422,
+    "body": {
+      "message": "incorrect password.",
+      "errors": {
+        "password": [
+          "incorrect password."
+        ]
+      }
+    }
+  },
+  "duplicate_phone": {
+    "http_status": 422,
+    "body": {
+      "message": "The phone has already been taken.",
+      "errors": {
+        "phone": [
+          "The phone has already been taken."
+        ]
+      }
+    }
+  },
+  "unknown_phone": {
+    "http_status": 422,
+    "body": {
+      "message": "there is not any user with this phone number.",
+      "errors": {
+        "phone": [
+          "there is not any user with this phone number."
+        ]
+      }
+    }
+  },
+  "zero_quantity": {
+    "http_status": 422,
+    "body": {
+      "message": "The quantity must be at least 1.",
+      "errors": {
+        "items.0.quantity": [
+          "The quantity must be at least 1."
+        ]
+      }
+    }
+  },
+  "insufficient_stock": {
+    "http_status": 422,
+    "body": {
+      "message": "the required quantity (مغامرات أليس في بلاد العجائب) is not available right now",
+      "errors": {
+        "items": [
+          "the required quantity (مغامرات أليس في بلاد العجائب) is not available right now"
+        ]
+      }
+    }
+  },
+  "invalid_return_date": {
+    "http_status": 422,
+    "body": {
+      "message": "The return date must be after today.",
+      "errors": {
+        "items.0.return_date": [
+          "The return date must be after today."
+        ]
+      }
+    }
+  },
+  "missing_address": {
+    "http_status": 422,
+    "body": {
+      "message": "Borrower home address is required.",
+      "errors": {
+        "borrower_home_address": [
+          "Borrower home address is required."
+        ]
+      }
+    }
+  },
+  "missing_payment": {
+    "http_status": 422,
+    "body": {
+      "message": "Payment information is required.",
+      "errors": {
+        "payment_info": [
+          "Payment information is required."
+        ]
+      }
+    }
+  },
+  "unauthenticated": {
+    "http_status": 401,
+    "body": {
+      "message": "Unauthenticated."
+    }
+  },
+  "forbidden": {
+    "http_status": 403,
+    "body": {
+      "message": "only admins can edit the order status"
+    }
+  },
+  "not_found": {
+    "http_status": 404,
+    "body": {
+      "message": "Order not found."
+    }
+  },
+  "server_error": {
+    "http_status": 500,
+    "body": {
+      "message": "Server Error"
+    }
+  }
+}
