@@ -24,7 +24,7 @@ class AuthService {
     required String name,
     required String phone,
     required String password,
-    String emailAddress, //لازم نضيفو بعدين 
+    String ?emailAddress , //لازم نضيفو بعدين 
     String locale = 'en',
     String? borrowerHomeAddress,
     String? paymentInfo,
@@ -155,7 +155,7 @@ class AuthService {
     return ApiError.fromResponse(statusCode: statusCode, body: body);
   }
 
-  Future<void> _ensureLoaded() => _loading ??= _loadAccounts();
+  Future<void> _ensureLoaded() => _loading ??= _loadAccounts();//بحمل حسابات مرة وحدة من جيسون وبيسمح باعادة المحاولة
 
   Future<void> _loadAccounts() async {
     try {
