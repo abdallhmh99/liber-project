@@ -22,6 +22,8 @@ class Book extends Model
         'cover_image',
     ];
 
+    protected $appends = ['cover_url'];
+
     protected function casts(): array
     {
         return [
@@ -39,6 +41,19 @@ public function getCoverUrlAttribute(): ?string
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function getCoverURLAttribute(): ?string
+    {
+        if(!$this->cover) {
+            return null;
+        }
+
+        if(str_starts_with($this->cover, 'http://')){
+            return $this->cover;
+        }
+
+        return asset('storage/' . $this->cover);
     }
 
     public function orderItems(): HasMany
