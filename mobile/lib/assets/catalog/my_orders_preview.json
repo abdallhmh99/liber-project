@@ -1,0 +1,222 @@
+{
+    "orders":  [
+                   {
+                       "id":  104,
+                       "user_id":  101,
+                       "borrower_home_address":  "╪د┘┘à┘â╪ز╪ذ╪ر ╪د┘╪ز╪ش╪▒┘è╪ذ┘è╪ر╪î ┘┘é╪╖╪ر ╪د┘╪د╪│╪ز┘╪د┘à 1",
+                       "payment_info":  "╪»┘╪╣ ╪╣┘╪» ╪د┘╪ز╪│┘┘è┘à",
+                       "status":  "preparing",
+                       "payment_status":  "unpaid",
+                       "created_at":  "2026-12-24T08:00:00Z",
+                       "updated_at":  "2026-12-24T08:00:00Z",
+                       "items":  [
+                                     {
+                                         "id":  1041,
+                                         "borrow_order_id":  104,
+                                         "book_id":  1,
+                                         "quantity":  1,
+                                         "return_date":  "2026-12-31",
+                                         "book":  {
+                                                      "id":  1,
+                                                      "title":  "مغامرات أليس في بلاد العجائب",
+                                                      "author":  "لويس كارول",
+                                                      "description":  "تتبع أليس أرنباً أبيض غامضاً، لتجد نفسها في عالم خيالي غريب مليء بالمخلوقات غير المألوفة والشخصيات العجيبة والمغامرات الاستثنائية. وخلال رحلتها، تواجه مواقف غير متوقعة تتحدى خيالها وطريقتها في فهم العالم من حولها.",
+                                                      "cover_url":  "covers/alice-ar-640.webp",
+                                                      "thumbnail_url":  "covers/alice-ar-256.webp",
+                                                      "category":  {
+                                                                       "id":  1,
+                                                                       "name_ar":  "الفانتازيا",
+                                                                       "name_en":  "Fantasy"
+                                                                   },
+                                                      "original_publication_year":  "1865",
+                                                      "quantity":  4,
+                                                      "price":  "15.00",
+                                                      "borrow_count":  0,
+                                                      "is_favorite":  false,
+                                                      "translations":  {
+                                                                           "en":  {
+                                                                                      "title":  "Alice’s Adventures in Wonderland",
+                                                                                      "author":  "Lewis Carroll",
+                                                                                      "description":  "Alice follows a mysterious white rabbit and discovers a strange fantasy world filled with unusual creatures, curious characters, and extraordinary adventures. Throughout her journey, she encounters unexpected situations that challenge her imagination and understanding of the world.",
+                                                                                      "cover_url":  "covers/alice-en-640.webp",
+                                                                                      "thumbnail_url":  "covers/alice-en-256.webp"
+                                                                                  }
+                                                                       }
+                                                  }
+                                     },
+                                     {
+                                         "id":  1042,
+                                         "borrow_order_id":  104,
+                                         "book_id":  6,
+                                         "quantity":  2,
+                                         "return_date":  "2027-01-07",
+                                         "book":  {
+                                                      "id":  6,
+                                                      "title":  "الحديقة السرّية",
+                                                      "author":  "فرانسيس هودجسون بورنيت",
+                                                      "description":  "ماري لينوكس فتاة صغيرة تشعر بالوحدة، تنتقل للعيش في منزل عمها الكبير في إنجلترا بعد وفاة والديها. وهناك تكتشف حديقة مخفية ومهملة منذ سنوات. وبمساعدة أصدقاء جدد، تبدأ ماري بإعادة إحياء الحديقة، وتكتشف أسراراً تؤدي تدريجياً إلى تغيير حياتها وحياة الأشخاص المحيطين بها.",
+                                                      "cover_url":  "covers/secret-garden-ar-640.webp",
+                                                      "thumbnail_url":  "covers/secret-garden-ar-256.webp",
+                                                      "category":  {
+                                                                       "id":  3,
+                                                                       "name_ar":  "المغامرة",
+                                                                       "name_en":  "Adventure"
+                                                                   },
+                                                      "original_publication_year":  "1911",
+                                                      "quantity":  4,
+                                                      "price":  "15.00",
+                                                      "borrow_count":  0,
+                                                      "is_favorite":  false,
+                                                      "translations":  {
+                                                                           "en":  {
+                                                                                      "title":  "The Secret Garden",
+                                                                                      "author":  "Frances Hodgson Burnett",
+                                                                                      "description":  "Mary Lennox is a lonely young girl who moves to her uncle\u0027s large estate in England after losing her parents. There, she discovers a hidden, neglected garden. With the help of new friends, Mary begins restoring the garden and uncovers secrets that gradually transform her life and the lives of those around her.",
+                                                                                      "cover_url":  "covers/secret-garden-en-640.webp",
+                                                                                      "thumbnail_url":  "covers/secret-garden-en-256.webp"
+                                                                                  }
+                                                                       }
+                                                  }
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  103,
+                       "user_id":  101,
+                       "borrower_home_address":  "╪د┘┘à┘â╪ز╪ذ╪ر ╪د┘╪ز╪ش╪▒┘è╪ذ┘è╪ر╪î ┘┘é╪╖╪ر ╪د┘╪د╪│╪ز┘╪د┘à 1",
+                       "payment_info":  "╪»┘╪╣ ╪╣┘╪» ╪د┘╪ز╪│┘┘è┘à",
+                       "status":  "shipped",
+                       "payment_status":  "unpaid",
+                       "created_at":  "2026-12-21T08:00:00Z",
+                       "updated_at":  "2026-12-22T08:00:00Z",
+                       "items":  [
+                                     {
+                                         "id":  1031,
+                                         "borrow_order_id":  103,
+                                         "book_id":  4,
+                                         "quantity":  1,
+                                         "return_date":  "2027-01-03",
+                                         "book":  {
+                                                      "id":  4,
+                                                      "title":  "آن في المرتفعات الخضراء",
+                                                      "author":  "لوسي مود مونتغمري",
+                                                      "description":  "آن شيرلي فتاة يتيمة تتميز بخيال واسع وكثرة الكلام، ويتم إرسالها عن طريق الخطأ للعيش مع ماثيو وماريلا كاثبرت، وهما أخ وأخت غير متزوجين يعيشان في جزيرة الأمير إدوارد. وبفضل شخصيتها الحيوية وخيالها الواسع وإصرارها، تبدأ تدريجياً بإضفاء السعادة والتغيير على حياتهما وعلى المجتمع المحيط بهما.",
+                                                      "cover_url":  "covers/anne-ar-640.webp",
+                                                      "thumbnail_url":  "covers/anne-ar-256.webp",
+                                                      "category":  {
+                                                                       "id":  2,
+                                                                       "name_ar":  "الأدب الكلاسيكي",
+                                                                       "name_en":  "Classic Fiction"
+                                                                   },
+                                                      "original_publication_year":  "1908",
+                                                      "quantity":  4,
+                                                      "price":  "15.00",
+                                                      "borrow_count":  0,
+                                                      "is_favorite":  false,
+                                                      "translations":  {
+                                                                           "en":  {
+                                                                                      "title":  "Anne of Green Gables",
+                                                                                      "author":  "L. M. Montgomery",
+                                                                                      "description":  "Anne Shirley is an imaginative and talkative orphan who is mistakenly sent to live with Matthew and Marilla Cuthbert, an unmarried brother and sister on Prince Edward Island. Her lively personality, strong imagination, and determination gradually bring happiness and change to their lives and the community around them.",
+                                                                                      "cover_url":  "covers/anne-en-640.webp",
+                                                                                      "thumbnail_url":  "covers/anne-en-256.webp"
+                                                                                  }
+                                                                       }
+                                                  }
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  102,
+                       "user_id":  101,
+                       "borrower_home_address":  "╪د┘┘à┘â╪ز╪ذ╪ر ╪د┘╪ز╪ش╪▒┘è╪ذ┘è╪ر╪î ┘┘é╪╖╪ر ╪د┘╪د╪│╪ز┘╪د┘à 1",
+                       "payment_info":  "╪»┘╪╣ ╪╣┘╪» ╪د┘╪ز╪│┘┘è┘à",
+                       "status":  "received",
+                       "payment_status":  "paid",
+                       "created_at":  "2026-12-18T08:00:00Z",
+                       "updated_at":  "2026-12-19T08:00:00Z",
+                       "items":  [
+                                     {
+                                         "id":  1021,
+                                         "borrow_order_id":  102,
+                                         "book_id":  3,
+                                         "quantity":  2,
+                                         "return_date":  "2026-12-26",
+                                         "book":  {
+                                                      "id":  3,
+                                                      "title":  "ترنيمة عيد الميلاد",
+                                                      "author":  "تشارلز ديكنز",
+                                                      "description":  "إبينيزر سكروج رجل ثري لكنه أناني، يكره عيد الميلاد ولا يُظهر الكثير من اللطف تجاه الآخرين. في ليلة عيد الميلاد، تزوره ثلاثة أرواح غامضة تأخذه في رحلات عبر ماضيه وحاضره ومستقبله المحتمل. تساعده هذه الزيارات على إدراك أهمية اللطف والكرم والتعاطف مع الآخرين.",
+                                                      "cover_url":  "covers/carol-ar-640.webp",
+                                                      "thumbnail_url":  "covers/carol-ar-256.webp",
+                                                      "category":  {
+                                                                       "id":  2,
+                                                                       "name_ar":  "الأدب الكلاسيكي",
+                                                                       "name_en":  "Classic Fiction"
+                                                                   },
+                                                      "original_publication_year":  "1843",
+                                                      "quantity":  4,
+                                                      "price":  "15.00",
+                                                      "borrow_count":  0,
+                                                      "is_favorite":  false,
+                                                      "translations":  {
+                                                                           "en":  {
+                                                                                      "title":  "A Christmas Carol",
+                                                                                      "author":  "Charles Dickens",
+                                                                                      "description":  "Ebenezer Scrooge is a wealthy but selfish man who dislikes Christmas and shows little kindness toward others. On Christmas Eve, he is visited by three mysterious spirits who take him through his past, present, and possible future. Their visits help him understand the importance of kindness, generosity, and compassion.",
+                                                                                      "cover_url":  "covers/carol-en-640.webp",
+                                                                                      "thumbnail_url":  "covers/carol-en-256.webp"
+                                                                                  }
+                                                                       }
+                                                  }
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  101,
+                       "user_id":  101,
+                       "borrower_home_address":  "╪د┘┘à┘â╪ز╪ذ╪ر ╪د┘╪ز╪ش╪▒┘è╪ذ┘è╪ر╪î ┘┘é╪╖╪ر ╪د┘╪د╪│╪ز┘╪د┘à 1",
+                       "payment_info":  "╪»┘╪╣ ╪╣┘╪» ╪د┘╪ز╪│┘┘è┘à",
+                       "status":  "received",
+                       "payment_status":  "paid",
+                       "created_at":  "2026-12-14T08:00:00Z",
+                       "updated_at":  "2026-12-15T08:00:00Z",
+                       "items":  [
+                                     {
+                                         "id":  1011,
+                                         "borrow_order_id":  101,
+                                         "book_id":  10,
+                                         "quantity":  1,
+                                         "return_date":  "2026-12-28",
+                                         "book":  {
+                                                      "id":  10,
+                                                      "title":  "الريح في أشجار الصفصاف",
+                                                      "author":  "كينيث غراهام",
+                                                      "description":  "يترك الخلد تنظيف بيته في يوم ربيعي ويخرج في نزهة نهرية مع صديقه جرذ الماء. تقودهما رحلاتهما إلى أعماق الغابة البرية، ثم يتعاونان مع الغرير لوضع خطة جريئة تساعد صديقهما العلجوم المتهور على استعادة منزله.",
+                                                      "cover_url":  "covers/willows-ar-640.webp",
+                                                      "thumbnail_url":  "covers/willows-ar-256.webp",
+                                                      "category":  {
+                                                                       "id":  3,
+                                                                       "name_ar":  "المغامرة",
+                                                                       "name_en":  "Adventure"
+                                                                   },
+                                                      "original_publication_year":  "1908",
+                                                      "quantity":  4,
+                                                      "price":  "15.00",
+                                                      "borrow_count":  0,
+                                                      "is_favorite":  false,
+                                                      "translations":  {
+                                                                           "en":  {
+                                                                                      "title":  "The Wind in the Willows",
+                                                                                      "author":  "Kenneth Grahame",
+                                                                                      "description":  "Mole abandons his spring cleaning for a day on the river with Rat. Their quiet outings give way to a journey through the Wild Wood and a daring plan with Badger to help their reckless friend Toad win back his home.",
+                                                                                      "cover_url":  "covers/willows-en-640.webp",
+                                                                                      "thumbnail_url":  "covers/willows-en-256.webp"
+                                                                                  }
+                                                                       }
+                                                  }
+                                     }
+                                 ]
+                   }
+               ]
+}
