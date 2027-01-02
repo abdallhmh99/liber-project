@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BorrowOrderController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
 
 // User
 Route::get('/user', function (Request $request) {
@@ -21,6 +22,11 @@ Route::get('/books/{id}', [BookController::class, 'show']);
 
 // Categories
 Route::post('/categories', [CategoryController::class, 'store']);
+
+//favorite
+Route::get('/favorites', [FavoriteController::class, 'index']);
+Route::post('/favorites/{bookId}', [FavoriteController::class, 'store']);
+Route::delete('/favorites/{bookId}', [FavoriteController::class, 'destroy']);
 
 // Authentication
 Route::post('/register', [AuthController::class, 'register']);

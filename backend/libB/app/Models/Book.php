@@ -45,4 +45,8 @@ public function getCoverUrlAttribute(): ?string
     {
         return $this->hasMany(BorrowOrderItem::class);
     }
+    public function favorites(): HasMany
+{
+    return $this->hasMany(Favorite::class);
+}
 }
