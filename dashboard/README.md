@@ -1,29 +1,30 @@
 # Liber | Owner dashboard
 
-This English Flutter Web project demonstrates the interface only. There are no records, models, API calls or local saves. You can type into the fields and inspect menus. Closing a form discards its contents.
+The owner dashboard can sign in to Laravel and add books with a cover. The preview remains available before sign-in.
 
-## Run the presentation
+## Run the dashboard
 
-Open a terminal in the dashboard directory.
+Start the Laravel API with the corrected book model, a library owner account and at least one category. From the dashboard directory, run:
 
 ```powershell
 flutter pub get
-flutter run -d chrome --no-web-resources-cdn
+flutter run -d chrome --no-web-resources-cdn --dart-define=DASHBOARD_API_URL=http://127.0.0.1:8000/api
 ```
 
-1. Start at **Dashboard** and open **Add book**. Show all six fields and choose **Cancel**.
-2. Choose **View books → Preview details** to show the empty book layout.
-3. Open **Categories** and then **Borrow requests → Preview details**. Inspect the status and payment menus. No changes can be saved.
-4. Choose **Sign out** and use **Preview dashboard** to return without credentials.
+1. Open **Add book** and choose **Sign in**. Use your library owner account.
+2. Open **Add book** again. Fill out the form and pick a JPG, PNG or WebP cover up to 2 MB.
+3. Choose an existing category from the suggestions or enter its ID. The suggestions include categories associated with books in the catalog.
+4. Choose **Save book**. The dashboard opens the refreshed book list after Laravel accepts the request.
+
+The Laravel deployment needs to allow the dashboard's browser origin and serve its storage directory for cover links. Add owner authorization to the Laravel book creation route before using it on a shared or public server.
 
 ## Read the code
 
 - [main.dart](lib/main.dart) starts the app and sets the theme.
 - [DashboardShell](lib/layouts/dashboard_shell.dart) switches screens and opens the book dialog.
 - [Screens](lib/screens) hold the pages and dialogs. [Widgets](lib/widgets) hold reusable visual elements.
+- [DashboardApi](lib/services/dashboard_api.dart) sends the sign-in, catalog and cover upload requests.
 - [Theme](lib/theme/app_theme.dart) defines colors and typography.
-
-When integration begins, pass display values into the widgets that currently use dashes. Replace the preview buttons with actions on real rows. Connect the disabled buttons in the book, category, request and login forms to callbacks supplied by their parent screens.
 
 ## Checks
 

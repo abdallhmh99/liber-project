@@ -16,7 +16,6 @@ class AuthController extends Controller
             'name'                 => ['required', 'string', 'max:255'],
             'phone'                => ['required', 'string', 'max:10', 'unique:users,phone'],
             'password'             => ['required', 'string', 'min:6'],
-            'role'                 => ['sometimes', 'in:borrower,admin'],
             'borrower_home_address'=> ['nullable', 'string', 'max:255'],
             'payment_info'         => ['nullable', 'string', 'max:255'],
             'locale'                 => ['sometimes', 'in:en,ar'],
@@ -26,7 +25,7 @@ class AuthController extends Controller
             'name'                  => $validated['name'],
             'phone'                 => $validated['phone'],
             'password'              => $validated['password'],
-            'role'                  => $validated['role'] ?? 'borrower',
+            'role'                  => 'borrower',
             'borrower_home_address' => $validated['borrower_home_address'] ?? null,
             'payment_info'          => $validated['payment_info'] ?? null,
             'locale'                  => $validated['locale'] ?? 'en',
@@ -50,16 +49,10 @@ class AuthController extends Controller
 
         $user = User::where('phone', $request->phone)->first();
 
-        if(!$user)
+        if(!$user || !Hash::check($request->password, $user->password))
         {
             throw ValidationException::withMessages([
-                'phone' => ['there is not any user with this phone number.'],
-            ]);
-        }
-        else if(!Hash::check($request->password, $user->password))
-        {
-            throw ValidationException::withMessages([
-                'password' => ['incorrect password.'],
+                'phone' => ['either phone number or password is wrong.'],
             ]);
         }
 

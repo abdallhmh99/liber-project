@@ -37,7 +37,6 @@ class _CreatMemberPageState extends State<CreatMemberPage> {
   Future<void> _createAccount() async {
     final name = _nameController.text.trim();
     final phone = _phoneController.text.trim();
-    final email = _emailController.text.trim();
     final password = _passwordController.text;
     final confirmation = _confirmPasswordController.text;
 
@@ -55,14 +54,10 @@ class _CreatMemberPageState extends State<CreatMemberPage> {
 
     try {
       await widget.authService.register(
-        DateTime.now().microsecondsSinceEpoch,
-        name,
-        phone,
-        'borrower',
-        'ar',
-        '',
-        '',
-        email,
+        name: name,
+        phone: phone,
+        password: password,
+        locale: 'ar',
       );
 
       if (!mounted) return;
