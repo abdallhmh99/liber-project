@@ -33,20 +33,23 @@ class Book {
   final Map<String, BookTranslation> translations;
 
   factory Book.fromJson(Map<String, dynamic> json) {
-    final translations = json['translations'] as Map<String, dynamic>;
+    final coverUrl = json['cover_url'] as String? ?? '';
+    final translations =
+        json['translations'] as Map<String, dynamic>? ?? const {};
 
     return Book(
       id: json['id'],
       title: json['title'],
       author: json['author'],
-      coverUrl: json['cover_url'],
-      description: json['description'],
-      thumbnailUrl: json['thumbnail_url'],
-      originalPublicationYear: json['original_publication_year'],
+      coverUrl: coverUrl,
+      description: json['description'] as String? ?? '',
+      thumbnailUrl: json['thumbnail_url'] as String? ?? coverUrl,
+      originalPublicationYear:
+          json['original_publication_year']?.toString() ?? '',
       quantity: json['quantity'],
-      price: json['price'] as String,
-      borrowCount: json['borrow_count'],
-      isFavorite: json['is_favorite'],
+      price: (json['price'] as Object).toString(),
+      borrowCount: json['borrow_count'] as int? ?? 0,
+      isFavorite: json['is_favorite'] as bool? ?? false,
       category: Category.fromJson(json['category']),
       translations: translations.map((language, data) {
         return MapEntry(

@@ -1,4 +1,10 @@
 class ApiConfig {
+  // Use --dart-define=BOOKS_API_URL=... to change the Laravel address.
+  static const String booksApiBaseUrl = String.fromEnvironment(
+    'BOOKS_API_URL',
+    defaultValue: 'http://127.0.0.1:8000/api',
+  );
+
   static const String baseUrl = 'mobile/lib/assets/catalog/';
   static const String imageBaseUrl = 'lib/assets/catalog/';
   static const String books = 'lib/assets/catalog/books.json';

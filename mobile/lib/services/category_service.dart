@@ -1,16 +1,17 @@
-import 'package:mobile/config/api_config.dart';
+import 'package:mobile/models/book.dart';
 import 'package:mobile/models/category.dart';
-import 'package:mobile/services/local_json.dart';
+import 'package:mobile/services/book_service.dart';
 
 class CategoryService {
   List<Category> categories = [];
 
-  Future<List<Category>> fetchCategories() async {
-    final data = await LocalJson.readList(ApiConfig.categories);
+  Future<List<Category>> fetchCategories({List<Book>? books}) async {
+    final catalog = books ?? await BookService().fetchBooks();
+    final categoriesById = <int, Category>{
+      for (final book in catalog) book.category.id: book.category,
+    };
 
-    categories = data
-        .map((category) => Category.fromJson(category as Map<String, dynamic>))
-        .toList();
+    categories = categoriesById.values.toList();
 
     return categories;
   }

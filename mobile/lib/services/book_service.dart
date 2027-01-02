@@ -1,12 +1,17 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:mobile/config/api_config.dart';
+import 'package:mobile/models/api_error.dart';
 import 'package:mobile/models/book.dart';
-import 'package:mobile/services/local_json.dart';
 
 class BookService {
   List<Book> books = [];
 
   Future<List<Book>> fetchBooks() async {
-    final data = await LocalJson.readList(ApiConfig.books);
+    final response = await _get('books');
+    final data = _readJson(response) as List<dynamic>;
 
     books = data
         .map((book) => Book.fromJson(book as Map<String, dynamic>))
@@ -20,30 +25,42 @@ class BookService {
       await fetchBooks();
     }
 
-    final featuredBooks = books.where((book) => book.quantity > 0).toList()
-      ..sort((a, b) {
-        final borrowCountComparison = b.borrowCount.compareTo(a.borrowCount);
-        if (borrowCountComparison != 0) {
-          return borrowCountComparison;
-        }
-        return a.id.compareTo(b.id);
-      });
-
-    return featuredBooks.take(4).toList();
+    // Laravel already returns the latest books first.
+    return books.where((book) => book.quantity > 0).take(4).toList();
   }
 
   Future<Book?> fetchBookById(int id) async {
-    if (books.isEmpty) {
-      await fetchBooks();
+    final response = await _get('books/$id');
+    if (response.statusCode == 404) return null;
+
+    return Book.fromJson(_readJson(response) as Map<String, dynamic>);
+  }
+
+  Future<http.Response> _get(String path) async {
+    final baseUrl = ApiConfig.booksApiBaseUrl.replaceFirst(RegExp(r'/+$'), '');
+    try {
+      return await http
+          .get(
+            Uri.parse('$baseUrl/$path'),
+            headers: {'Accept': 'application/json'},
+          )
+          .timeout(const Duration(seconds: 10));
+    } on TimeoutException {
+      throw const ApiError.timeout();
+    } on http.ClientException {
+      throw ApiError(statusCode: null, message: 'تعذّر الاتصال بالخادم');
+    }
+  }
+
+  dynamic _readJson(http.Response response) {
+    if (response.statusCode != 200) {
+      throw ApiError(
+        statusCode: response.statusCode,
+        message: 'تعذّر جلب بيانات الكتب من الخادم',
+      );
     }
 
-    for (final book in books) {
-      if (book.id == id) {
-        return book;
-      }
-    }
-
-    return null;
+    return jsonDecode(utf8.decode(response.bodyBytes));
   }
 
   Future<List<Book>> fetchBooksByCategory(int categoryId) async {
