@@ -98,50 +98,89 @@ class BorrowOrderController extends Controller
         ], 201);
     }
 
-    public function statusUpdate(Request $request, int $id)
-    {
-        $validated = $request->validate([
-            'status' => ['required', 'in:preparing,shipping,recieved']
-        ]);
+  public function statusUpdate(Request $request, int $id)
+{
+    if ($request->user()->role !== 'admin') {
+        return response()->json([
+            'message' => 'Only admins can update order status'
+        ], 403);
+    }
 
-        $order = BorrowOrder::with('items.book')->findOrFail($id);
-        $user = $request->user();
+    $validated = $request->validate([
+        'status' => ['required', 'in:preparing,shipped,received']
+    ]);
 
-        if ($user->role !== 'admin' && $order->user_id !== $user->id) {
-            return response()->json([
-                'message' => 'only admins can edit the order status'
-                ], 403);
-        }
+    $order = BorrowOrder::with('items.book')->findOrFail($id);
 
-        DB::transaction(function () use ($order, $validated) {
-            $newStatus = $validated['status'];
+    DB::transaction(function () use ($order, $validated) {
 
-            if ($newStatus === 'shipped' && ! $order->stock_deducted)
-            {
-                foreach ($order->items as $item)
-                {
-                    $book = Book::lockForUpdate()->findOrFail($item->book_id);
+        $newStatus = $validated['status'];
 
-                    if ($book->quantity < $item->quantity)
-                    {
-                        throw ValidationException::withMessages([
-                            'status' => ["there is not enough quantity of the book ({$book->title}) to complete the shipment"],
-                        ]);
-                    }
+        if ($newStatus === 'shipped' && !$order->stock_deducted) {
 
-                    $book->decrement('quantity', $item->quantity);
+            foreach ($order->items as $item) {
+
+                $book = Book::lockForUpdate()->findOrFail($item->book_id);
+
+                if ($book->quantity < $item->quantity) {
+                    throw ValidationException::withMessages([
+                        'status' => [
+                            "Not enough quantity of book: {$book->title}"
+                        ],
+                    ]);
                 }
 
-                $order->stock_deducted = true;
+                $book->decrement('quantity', $item->quantity);
             }
 
-            $order->status = $newStatus;
-            $order->save();
-        });
+            $order->stock_deducted = true;
+        }
 
+        $order->status = $newStatus;
+        $order->save();
+    });
+
+    return response()->json([
+        'message' => 'Order status updated successfully',
+        'order' => $order->fresh('items.book')
+    ]);
+}
+    public function allOrders(Request $request)
+{
+    if ($request->user()->role !== 'admin') {
         return response()->json([
-            'message' => 'order status updated successfully',
-            'order'   => $order->fresh('items.book')
-        ]);
+            'message' => 'Only admins can view all orders'
+        ], 403);
     }
+
+    $orders = BorrowOrder::with(['items.book', 'user'])
+        ->latest()
+        ->get();
+
+    return response()->json([
+        'orders' => $orders
+    ]);
+}
+public function paymentStatusUpdate(Request $request, int $id)
+{
+    if ($request->user()->role !== 'admin') {
+        return response()->json([
+            'message' => 'Only admins can update payment status'
+        ], 403);
+    }
+
+    $validated = $request->validate([
+        'payment_status' => ['required', 'in:paid,unpaid']
+    ]);
+
+    $order = BorrowOrder::findOrFail($id);
+
+    $order->payment_status = $validated['payment_status'];
+    $order->save();
+
+    return response()->json([
+        'message' => 'Payment status updated successfully',
+        'order' => $order
+    ]);
+}
 }

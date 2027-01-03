@@ -32,6 +32,16 @@ Route::delete('/favorites/{bookId}', [FavoriteController::class, 'destroy']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+// Borrow Orders - Admin
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::get('/orders', [BorrowOrderController::class, 'allOrders']);
+
+    Route::patch('/orders/{id}/status', [BorrowOrderController::class, 'statusUpdate']);
+
+    Route::patch('/orders/{id}/payment-status', [BorrowOrderController::class, 'paymentStatusUpdate']);
+
+});
 // Borrow Orders
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
